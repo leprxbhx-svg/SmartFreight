@@ -1,0 +1,23 @@
+{
+  "name": "smartfreight",
+  "version": "2.0.0",
+  "private": true,
+  "description": "SmartFreight local freight marketplace with an owner workspace, driver workspace and administrator console, backed by Node + SQLite.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "keywords": [
+    "freight",
+    "logistics",
+    "sqlite",
+    "leaflet"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {},
+  "optionalDependencies": {
+    "better-sqlite3": "^11.10.0"
+  }
+}

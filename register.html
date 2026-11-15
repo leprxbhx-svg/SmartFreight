@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account — SmartFreight</title>
+  <meta name="description" content="Register a SmartFreight owner or driver account on this local installation.">
+  <meta name="theme-color" content="#800020">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="register">
+  <a class="skip-link" href="#registerMain">Skip to registration</a>
+  <div class="auth-page">
+    <aside class="auth-aside">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><i data-lucide="truck"></i></span>
+          <span class="brand-text">SmartFreight<small>Logistics platform</small></span>
+        </a>
+        <div style="margin-top:48px">
+          <span class="eyebrow" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff"><span class="pill" style="background:#fff;color:#4D0013">Join</span> Owner and driver access</span>
+          <h2>One account. A complete logistics workspace.</h2>
+          <p>Whether you ship goods or run a fleet, SmartFreight gives you the tools to match capacity, confirm bookings and track deliveries.</p>
+        </div>
+        <div class="auth-points">
+          <div class="auth-point">
+            <span class="ap-icon"><i data-lucide="building-2"></i></span>
+            <div><b>For owners</b><span>Post freight, compare matches, confirm drivers and track shipments.</span></div>
+          </div>
+          <div class="auth-point">
+            <span class="ap-icon"><i data-lucide="truck"></i></span>
+            <div><b>For drivers</b><span>Register vehicles, win suitable freight and fill return journeys.</span></div>
+          </div>
+          <div class="auth-point">
+            <span class="ap-icon"><i data-lucide="shield-check"></i></span>
+            <div><b>Platform administration</b><span>The first administrator is created separately at first-time setup.</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="auth-preview" aria-hidden="true">
+          <div class="ap-head"><span>Local installation</span><span>SQLite</span></div>
+          <div class="ap-row"><span class="l"><i data-lucide="database"></i> Server persistence</span><span class="r">Enabled</span></div>
+          <div class="ap-row"><span class="l"><i data-lucide="sparkles"></i> Matching engine</span><span class="r">100 points</span></div>
+          <div class="ap-row"><span class="l"><i data-lucide="map"></i> OpenStreetMap</span><span class="r">Included</span></div>
+        </div>
+        <p class="auth-aside-foot">No real emails or SMS are sent. Use a unique password for this local app.</p>
+      </div>
+    </aside>
+
+    <main class="auth-main" id="registerMain">
+      <div class="auth-card wide">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><i data-lucide="truck"></i></span>
+          <span class="brand-text">SmartFreight<small>Logistics platform</small></span>
+        </a>
+        <div class="auth-head">
+          <h1>Create your account</h1>
+          <p>Choose your side of the marketplace and tell us a little about your organisation.</p>
+        </div>
+        <div id="sessionNotice" hidden></div>
+        <form class="auth-form" id="registerForm" novalidate>
+          <div class="field">
+            <span class="label">I am registering as <span class="req">*</span></span>
+            <div class="radio-group">
+              <label class="radio-card">
+                <input type="radio" name="role" value="business" checked>
+                <span class="rc-title"><i data-lucide="briefcase"></i> Owner</span>
+                <span class="rc-desc">I ship goods and need transport capacity.</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="role" value="operator">
+                <span class="rc-title"><i data-lucide="truck"></i> Driver</span>
+                <span class="rc-desc">I own or drive vehicles and want freight loads.</span>
+              </label>
+            </div>
+            <div class="auth-role-hint" id="roleHint"><i data-lucide="briefcase"></i><span>Owner accounts can post freight, compare matches and confirm drivers.</span></div>
+            <div class="field-error" role="alert"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="label" for="name">Full name <span class="req">*</span></label>
+              <div class="input-icon"><i data-lucide="user-round"></i>
+                <input class="input" id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Arjun Mehta" data-validate="required|min:3" data-label="Full name">
+              </div>
+              <div class="field-error" role="alert"></div>
+            </div>
+            <div class="field">
+              <label class="label" for="phone">Phone number <span class="req">*</span></label>
+              <div class="input-icon"><i data-lucide="phone"></i>
+                <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98430 11221" data-validate="required|phone" data-label="Phone number">
+              </div>
+              <div class="field-error" role="alert"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="email">Email address <span class="req">*</span></label>
+            <div class="input-icon"><i data-lucide="mail"></i>
+              <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" data-validate="required|email">
+            </div>
+            <div class="field-error" role="alert"></div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="company">Company or fleet name <span class="req">*</span></label>
+            <div class="input-icon"><i data-lucide="building-2"></i>
+              <input class="input" id="company" name="company" type="text" autocomplete="organization" placeholder="e.g. Kovai Textiles Pvt Ltd" data-validate="required|min:2" data-label="Company or fleet name">
+            </div>
+            <div class="help-text" id="companyHint">Registered owner name shown to drivers and transport partners.</div>
+            <div class="field-error" role="alert"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="label" for="city">Primary city <span class="req">*</span></label>
+              <select class="select" id="city" name="city" data-validate="required">
+                <option value="" disabled selected>Select city</option>
+              </select>
+              <div class="field-error" role="alert"></div>
+            </div>
+            <div class="field">
+              <label class="label" for="details">Owner / driver details <span class="hint">Optional</span></label>
+              <input class="input" id="details" name="details" type="text" placeholder="e.g. 5 vehicles · FMCG distribution" maxlength="120">
+              <div class="field-error" role="alert"></div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="label" for="password">Password <span class="req">*</span></label>
+              <div class="input-wrap">
+                <input class="input" id="password" name="password" type="password" autocomplete="new-password" placeholder="Minimum 8 characters" data-validate="required|min:8" data-label="Password" style="padding-right:44px">
+                <button type="button" class="toggle-pass" data-target="password" aria-label="Show password"><i data-lucide="eye"></i></button>
+              </div>
+              <div class="field-error" role="alert"></div>
+            </div>
+            <div class="field">
+              <label class="label" for="confirmPassword">Confirm password <span class="req">*</span></label>
+              <div class="input-wrap">
+                <input class="input" id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter password" data-validate="required" style="padding-right:44px">
+                <button type="button" class="toggle-pass" data-target="confirmPassword" aria-label="Show password"><i data-lucide="eye"></i></button>
+              </div>
+              <div class="field-error" role="alert"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="check" for="terms">
+              <input type="checkbox" id="terms" name="terms">
+              <span>I understand this is a <strong>local application</strong>. My account is stored in a SQLite file on this computer and should use a unique password.</span>
+            </label>
+            <div class="field-error" role="alert"></div>
+          </div>
+
+          <button class="btn btn-block btn-lg" type="submit" id="registerBtn"><span class="btn-label">Create account</span></button>
+        </form>
+        <p class="auth-alt">Already have an account? <a href="login.html">Sign in</a></p>
+        <p class="auth-alt" style="margin-top:6px"><a href="index.html">← Back to the public site</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script>window.SF_BASE = '';</script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/auth.js"></script>
+</body>
+</html>

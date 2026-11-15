@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartFreight — Smarter Freight. Better Connections.</title>
+  <meta name="description" content="SmartFreight is a local freight marketplace connecting owners who need to move goods with drivers who have available vehicle capacity.">
+  <meta name="theme-color" content="#800020">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="SmartFreight home">
+          <span class="brand-mark" aria-hidden="true"><i data-lucide="truck"></i></span>
+          <span class="brand-text">SmartFreight<small>Logistics platform</small></span>
+        </a>
+        <div class="nav-links">
+          <a href="index.html" class="active">Home</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#features">Features</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-actions" data-auth-slot>
+          <a class="btn btn-ghost" href="login.html">Login</a>
+          <a class="btn" href="register.html">Get Started <i data-lucide="arrow-right"></i></a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <i data-lucide="menu"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav" id="mobileNav">
+        <a href="index.html">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="about.html">About SmartFreight</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-actions" data-auth-slot>
+          <a class="btn btn-ghost" href="login.html">Login</a>
+          <a class="btn" href="register.html">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================= HERO ============================= -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="pill">Smart city</span> Local freight marketplace · 2026</span>
+            <h1>Smarter Freight.<br>Better Connections.<br><span class="accent">Efficient Deliveries.</span></h1>
+            <p class="hero-sub">Connecting owners and drivers through intelligent freight matching and smarter logistics — reducing empty journeys across Coimbatore, Chennai, Bengaluru, Madurai and Salem.</p>
+            <div class="hero-actions">
+              <a class="btn btn-lg" href="register.html?role=business"><i data-lucide="package-search"></i> Find Transport</a>
+              <a class="btn btn-lg btn-secondary" href="register.html?role=operator"><i data-lucide="truck"></i> Become a Transport Partner</a>
+            </div>
+            <div class="hero-trust">
+              <div class="avatars" aria-hidden="true"><span>KT</span><span>SR</span><span>MK</span><span>CF</span></div>
+              <span>Three workspaces: owner, driver &amp; administrator</span>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="Illustration of a connected freight network">
+            <div class="hero-canvas">
+              <div class="hero-canvas-top">
+                <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span class="live"><i></i> Live route network</span>
+              </div>
+              <div class="hero-map">
+                <svg class="network" viewBox="0 0 520 300" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#A52A45"/><stop offset="100%" stop-color="#800020"/>
+                    </linearGradient>
+                  </defs>
+                  <g stroke="#E5D5D9" stroke-width="1" fill="none">
+                    <path d="M40 240 L140 90 L300 60 L440 130 L470 250 L300 270 Z" opacity=".55"/>
+                    <path d="M140 90 L300 270 M300 60 L470 250 M40 240 L300 60 M140 90 L440 130" opacity=".35" stroke-dasharray="3 6"/>
+                  </g>
+                  <path d="M70 220 C150 180, 220 120, 300 92 S420 110, 452 178" fill="none" stroke="url(#lineGrad)" stroke-width="2.4" stroke-dasharray="7 7" opacity=".85"/>
+                  <g fill="#fff" stroke="#B98A96" stroke-width="2">
+                    <circle cx="70" cy="220" r="6"/><circle cx="140" cy="90" r="5"/><circle cx="300" cy="92" r="5"/>
+                    <circle cx="452" cy="178" r="6"/><circle cx="300" cy="270" r="5"/>
+                  </g>
+                  <g font-family="Inter, sans-serif" font-size="9" fill="#8A6570" font-weight="600">
+                    <text x="48" y="238">CBE</text><text x="120" y="80">SXV</text>
+                    <text x="336" y="88">MAA</text><text x="432" y="196">IXM</text>
+                    <text x="286" y="286">BLR</text>
+                  </g>
+                  <g fill="#800020" opacity=".07">
+                    <circle cx="300" cy="92" r="26"/><circle cx="452" cy="178" r="22"/>
+                  </g>
+                </svg>
+                <span class="pulse-ring" aria-hidden="true"></span>
+                <div class="hero-truck" aria-hidden="true"><i data-lucide="truck"></i></div>
+                <div class="map-chip" style="top:16px;left:16px"><i></i> Coimbatore → Chennai</div>
+                <div class="map-chip" style="bottom:56px;right:14px"><i></i> 96% match</div>
+              </div>
+              <div class="hero-canvas-bottom">
+                <div class="mini-stat">
+                  <span class="ic"><i data-lucide="package"></i></span>
+                  <div><b>14 open loads</b><span>Sample dataset</span></div>
+                </div>
+                <div class="mini-stat">
+                  <span class="ic"><i data-lucide="repeat"></i></span>
+                  <div><b>Return loads</b><span>Empty-trip reduction</span></div>
+                </div>
+                <div class="mini-stat">
+                  <span class="ic"><i data-lucide="leaf"></i></span>
+                  <div><b>Est. savings</b><span>Estimate</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="float-card fc-1">
+              <span class="fc-icon green"><i data-lucide="check-circle-2"></i></span>
+              <div><b>Booking confirmed</b><span>TRK-3002 · Coimbatore → Chennai</span></div>
+            </div>
+            <div class="float-card fc-2">
+              <span class="fc-icon burg"><i data-lucide="sparkles"></i></span>
+              <div><b>100% vehicle match</b><span>TN 38 MN 5522 · 15 t Medium Truck</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= PLATFORM STATISTICS ==================== -->
+    <section class="section-tight" aria-labelledby="statsTitle">
+      <div class="container">
+        <h2 id="statsTitle" class="sr-only">Sample platform statistics</h2>
+        <div class="stats-band">
+          <div class="sb-item">
+            <div class="sb-value" data-count="1240" data-suffix="+">1,240+</div>
+            <div class="sb-label">Freight requests matched</div>
+            <div class="sb-note">Illustrative figure</div>
+          </div>
+          <div class="sb-item">
+            <div class="sb-value" data-count="186" data-suffix="+">186+</div>
+            <div class="sb-label">Sample driver profiles</div>
+            <div class="sb-note">Sample figure</div>
+          </div>
+          <div class="sb-item">
+            <div class="sb-value" data-count="8" data-suffix="">8</div>
+            <div class="sb-label">Cities in the reference network</div>
+            <div class="sb-note">Reference locations</div>
+          </div>
+          <div class="sb-item">
+            <div class="sb-value" data-count="31" data-suffix="%">31%</div>
+            <div class="sb-label">Potential empty trips avoided</div>
+            <div class="sb-note">Estimate</div>
+          </div>
+        </div>
+        <p class="stats-caption tiny muted">Sample marketplace figures from the starter dataset — these are not verified platform metrics. Live values are calculated from records in the local SQLite database.</p>
+      </div>
+    </section>
+
+    <!-- ============================ FEATURES ========================== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Platform capabilities</span>
+          <h2>Everything needed to move freight smarter</h2>
+          <p>A focused logistics workspace that connects demand with available capacity — and shows exactly why a match works.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="sparkles"></i></div>
+            <h3>Smart Freight Matching</h3>
+            <p>A transparent weighted score across capacity, vehicle type, route proximity and availability — no black-box recommendations.</p>
+            <a class="link-arrow" href="business/matching.html">Explore matching <i data-lucide="arrow-right"></i></a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="route"></i></div>
+            <h3>Route Intelligence</h3>
+            <p>Interactive OpenStreetMap routes, reference road distances and honest labels when a live routing service is unavailable.</p>
+            <a class="link-arrow" href="business/tracking.html">View tracking <i data-lucide="arrow-right"></i></a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="container"></i></div>
+            <h3>Vehicle Capacity Management</h3>
+            <p>Drivers register vehicles by category and payload. Vehicles that cannot safely carry a load are never recommended.</p>
+            <a class="link-arrow" href="operator/vehicles.html">Manage fleet <i data-lucide="arrow-right"></i></a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="map-pinned"></i></div>
+            <h3>Shipment Tracking</h3>
+            <p>A six-stage delivery timeline with driver updates, driver assignment and clearly labelled simulated movement.</p>
+            <a class="link-arrow" href="business/tracking.html">Track a shipment <i data-lucide="arrow-right"></i></a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="repeat"></i></div>
+            <h3>Return Load Matching</h3>
+            <p>Suggest open freight near a vehicle's delivery point to reduce empty return journeys — flagged as geographic compatibility only.</p>
+            <a class="link-arrow" href="operator/available-freight.html">Find return loads <i data-lucide="arrow-right"></i></a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="bar-chart-3"></i></div>
+            <h3>Logistics Analytics</h3>
+            <p>Freight trends, booking funnels and estimated fuel/CO₂ savings with assumptions stated next to every number.</p>
+            <a class="link-arrow" href="admin/analytics.html">See analytics <i data-lucide="arrow-right"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== HOW IT WORKS ======================== -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">How it works</span>
+          <h2>From requirement to delivery in five steps</h2>
+          <p>A complete, role-based workflow designed around how freight actually moves.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h4>Post a requirement</h4>
+            <p>Owners describe cargo, weight, route, dates and budget in one form.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h4>Discover vehicles</h4>
+            <p>Nearby driver vehicles are surfaced with capacity and availability context.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h4>Match &amp; compare</h4>
+            <p>A 100-point compatibility score explains capacity, type, route and timing fit.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <h4>Confirm booking</h4>
+            <p>The owner confirms one driver; other applications are politely declined.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <h4>Track delivery</h4>
+            <p>Drivers update each stage and the owner tracking view updates instantly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= MATCHING EXPLAINER ====================== -->
+    <section class="section">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="section-kicker">Transparent matching</span>
+            <h2>Every match explains itself</h2>
+            <p class="muted">SmartFreight does not hide behind an opaque “AI recommended” label. Each vehicle receives a score built from four weighted factors, with a plain-language explanation and warnings where a compromise exists.</p>
+            <div class="benefits-grid mt-24">
+              <div class="benefit">
+                <span class="b-icon"><i data-lucide="weight"></i></span>
+                <div><h4>35 points · Capacity</h4><p>A vehicle below the required payload is blocked entirely.</p></div>
+              </div>
+              <div class="benefit">
+                <span class="b-icon"><i data-lucide="truck"></i></span>
+                <div><h4>25 points · Vehicle type</h4><p>Exact category scores full marks; class-level matches are graded.</p></div>
+              </div>
+              <div class="benefit">
+                <span class="b-icon"><i data-lucide="map-pin"></i></span>
+                <div><h4>20 points · Route</h4><p>Positioning distance from the vehicle base to pickup is scored.</p></div>
+              </div>
+              <div class="benefit">
+                <span class="b-icon"><i data-lucide="calendar-check"></i></span>
+                <div><h4>20 points · Availability</h4><p>Committed or unavailable vehicles are excluded from booking.</p></div>
+              </div>
+            </div>
+            <div class="notice mt-24"><i data-lucide="info"></i><div>Scores are a decision aid, not a guarantee. Matching uses straight-line geography and reference distances, not live traffic or verified road routing.</div></div>
+            <a class="btn mt-24" href="login.html">Open your workspace <i data-lucide="arrow-right"></i></a>
+          </div>
+          <div class="split-visual">
+            <div class="panel-demo">
+              <div class="panel-demo-head">
+                <span><i data-lucide="sparkles" style="width:13px;height:13px;vertical-align:-2px"></i> Match results · FR-1001</span>
+                <span class="badge badge-burgundy badge-sm">Illustrative</span>
+              </div>
+              <div class="panel-demo-body">
+                <div class="match-demo">
+                  <div class="md-top">
+                    <div class="md-vehicle">
+                      <span class="av"><i data-lucide="truck"></i></span>
+                      <div><b>TN 38 MN 5522</b><span>SR Transports · Medium Truck · 15 t</span></div>
+                    </div>
+                    <div class="md-score">100<small>Excellent</small></div>
+                  </div>
+                  <div class="score-bar"><span style="width:100%"></span></div>
+                  <div class="md-badges">
+                    <span class="badge badge-success badge-sm">Capacity 35/35</span>
+                    <span class="badge badge-success badge-sm">Type 25/25</span>
+                    <span class="badge badge-success badge-sm">Route 20/20</span>
+                    <span class="badge badge-success badge-sm">Available 20/20</span>
+                  </div>
+                </div>
+                <div class="match-demo">
+                  <div class="md-top">
+                    <div class="md-vehicle">
+                      <span class="av"><i data-lucide="truck"></i></span>
+                      <div><b>TN 30 JK 7788</b><span>MK Logistics · Heavy Truck · 30 t</span></div>
+                    </div>
+                    <div class="md-score" style="color:#E6A23C">84<small>Good</small></div>
+                  </div>
+                  <div class="score-bar"><span style="width:84%;background:linear-gradient(90deg,#E6A23C,#16865C)"></span></div>
+                  <div class="md-badges">
+                    <span class="badge badge-warning badge-sm">Oversized for load</span>
+                    <span class="badge badge-warning badge-sm">Base 160 km from pickup</span>
+                  </div>
+                </div>
+                <div class="match-demo">
+                  <div class="md-top">
+                    <div class="md-vehicle">
+                      <span class="av"><i data-lucide="truck"></i></span>
+                      <div><b>TN 30 IJ 3344</b><span>MK Logistics · Mini Truck · 1.5 t</span></div>
+                    </div>
+                    <div class="md-score" style="color:#DC3545">0<small>Not suitable</small></div>
+                  </div>
+                  <div class="score-bar"><span style="width:6%;background:#DC3545"></span></div>
+                  <div class="md-badges">
+                    <span class="badge badge-error badge-sm">Payload below 10 t requirement</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ BENEFITS ========================== -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="split">
+          <div class="split-visual">
+            <div class="panel-demo">
+              <div class="panel-demo-head">
+                <span>Smart logistics analytics</span>
+                <span class="badge badge-outline badge-sm">Estimates</span>
+              </div>
+              <div class="panel-demo-body">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px">
+                  <div class="kpi"><span>Empty trips avoided</span><b>4</b><small>Confirmed return-load matches</small></div>
+                  <div class="kpi"><span>Est. distance saved</span><b>735 km</b><small>From return-load legs</small></div>
+                  <div class="kpi"><span>Est. fuel saved</span><b>206 L</b><small>0.28 L/km assumption</small></div>
+                  <div class="kpi"><span>Est. CO₂ avoided</span><b>552 kg</b><small>2.68 kg per litre diesel</small></div>
+                </div>
+                <div style="display:flex;align-items:flex-end;gap:10px;height:110px;padding-top:6px">
+                  <div style="flex:1;height:34%;background:#EEDCE1;border-radius:6px 6px 0 0"></div>
+                  <div style="flex:1;height:52%;background:#E3C4CB;border-radius:6px 6px 0 0"></div>
+                  <div style="flex:1;height:44%;background:#D2A8B2;border-radius:6px 6px 0 0"></div>
+                  <div style="flex:1;height:72%;background:#A52A45;border-radius:6px 6px 0 0"></div>
+                  <div style="flex:1;height:88%;background:#800020;border-radius:6px 6px 0 0"></div>
+                  <div style="flex:1;height:63%;background:#4D0013;border-radius:6px 6px 0 0"></div>
+                </div>
+                <div class="flex justify-between mt-8 tiny muted"><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="section-kicker">Why it matters</span>
+            <h2>Built for cost, capacity and cleaner cities</h2>
+            <p class="muted">Empty running is one of the least visible inefficiencies in road freight. Better matching turns a returning truck into available capacity — and gives owners a clearer choice.</p>
+            <div class="benefits-grid mt-24">
+              <div class="benefit"><span class="b-icon"><i data-lucide="indian-rupee"></i></span><div><h4>Lower freight cost</h4><p>Compare freight budgets and positioning distance before committing.</p></div></div>
+              <div class="benefit"><span class="b-icon"><i data-lucide="gauge"></i></span><div><h4>Higher fleet utilisation</h4><p>Drivers see every suitable open load, including return-journey options.</p></div></div>
+              <div class="benefit"><span class="b-icon"><i data-lucide="shield-check"></i></span><div><h4>Safer capacity decisions</h4><p>Under-capacity vehicles are blocked, not just down-ranked.</p></div></div>
+              <div class="benefit"><span class="b-icon"><i data-lucide="leaf"></i></span><div><h4>Sustainability visibility</h4><p>Fuel and CO₂ estimates are shown with assumptions, never as verified impact.</p></div></div>
+              <div class="benefit"><span class="b-icon"><i data-lucide="eye"></i></span><div><h4>Full transparency</h4><p>Read-only admin view of users, freight, vehicles, bookings and system activity.</p></div></div>
+              <div class="benefit"><span class="b-icon"><i data-lucide="smartphone"></i></span><div><h4>Works on any screen</h4><p>Responsive dashboards designed for desktop review and mobile use.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== TESTIMONIALS ======================== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Illustrative feedback</span>
+          <h2>What the concept enables</h2>
+          <p>Sample testimonials created for the starter dataset. They describe intended benefits and are not real customer quotes.</p>
+        </div>
+        <div class="testimonials">
+          <article class="testimonial">
+            <div class="stars" aria-label="5 out of 5 illustrative rating">
+              <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+            </div>
+            <blockquote>“We could see which trucks were already near our Coimbatore unit and how much payload headroom they had. The match explanation is what made the decision easy.”</blockquote>
+            <div class="who"><span class="av">AM</span><div><b>Arjun Mehta</b><span>Kovai Textiles · illustrative persona</span></div></div>
+          </article>
+          <article class="testimonial">
+            <div class="stars" aria-label="5 out of 5 illustrative rating">
+              <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+            </div>
+            <blockquote>“Return-load visibility matters more than another load board. A truck that came into Chennai empty on the way back costs everyone — this surfaces the alternative.”</blockquote>
+            <div class="who"><span class="av">RK</span><div><b>Ravi Kumar</b><span>SR Transports · illustrative persona</span></div></div>
+          </article>
+          <article class="testimonial">
+            <div class="stars" aria-label="5 out of 5 illustrative rating">
+              <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+            </div>
+            <blockquote>“As a platform administrator I need a single view of users, freight and fleet activity. Admin analytics and CSV exports make the marketplace explainable.”</blockquote>
+            <div class="who"><span class="av">AK</span><div><b>Anitha Krishnan</b><span>Platform administrator · illustrative persona</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================= -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Questions</span>
+          <h2>Frequently asked questions</h2>
+          <p>What this application does — and what it deliberately does not claim.</p>
+        </div>
+        <div class="faq-wrap">
+          <details class="faq-item" open>
+            <summary>Is SmartFreight a real logistics marketplace? <span class="chev"><i data-lucide="chevron-down"></i></span></summary>
+            <div class="faq-body">SmartFreight is a local web application built with HTML, CSS, vanilla JavaScript, a small Node server and a SQLite database. Accounts you create, freight requests, vehicles, bookings and messages are stored on this computer. The starter dataset is sample content used for the administrator's analytics and reports.</div>
+          </details>
+          <details class="faq-item">
+            <summary>How does the matching score work? <span class="chev"><i data-lucide="chevron-down"></i></span></summary>
+            <div class="faq-body">Each vehicle is scored out of 100: capacity compatibility (35), vehicle type compatibility (25), route compatibility (20) and availability (20). A vehicle whose payload is below the freight weight is never recommended, regardless of other factors.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Are the map distances verified road distances? <span class="chev"><i data-lucide="chevron-down"></i></span></summary>
+            <div class="faq-body">Where a free public routing service responds, the map shows its returned road geometry, distance and duration. If it is unavailable, SmartFreight draws a clearly labelled straight-line estimate and uses a reference road-distance factor. No distance is presented as independently verified.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Is the shipment tracking live GPS? <span class="chev"><i data-lucide="chevron-down"></i></span></summary>
+            <div class="faq-body">No. Tracking is simulated. The vehicle marker interpolates between city coordinates and is labelled “Simulated position — not live GPS” wherever it appears.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Are the sustainability savings real? <span class="chev"><i data-lucide="chevron-down"></i></span></summary>
+            <div class="faq-body">They are estimates based on sample return-load records, an assumed 0.28 L/km diesel consumption and 2.68 kg CO₂ per litre. They are explicitly not independently verified environmental impact.</div>
+          </details>
+          <details class="faq-item">
+            <summary>How do I try the full workflow? <span class="chev"><i data-lucide="chevron-down"></i></span></summary>
+            <div class="faq-body">Create a free owner or driver account from the registration page. Owners post freight and confirm applications; drivers register vehicles, apply to loads and advance deliveries. The first administrator is created once at <strong>/admin-setup.html</strong> and can then review analytics, users, exports and data controls.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CTA ============================= -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Ready to see smarter freight matching?</h2>
+            <p>Post freight, match a truck, confirm a booking and track the delivery end to end.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-lg btn-secondary" href="login.html"><i data-lucide="log-in"></i> Sign in</a>
+            <a class="btn btn-lg" style="background:#fff;color:#800020" href="register.html"><i data-lucide="user-plus"></i> Create account</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true"><i data-lucide="truck"></i></span>
+            <span class="brand-text">SmartFreight<small>Logistics platform</small></span>
+          </a>
+          <p>An intelligent freight matching and urban logistics platform connecting owners with drivers. Runs locally with data stored in SQLite on this computer.</p>
+          <span class="illustrative-note"><i data-lucide="server"></i> Local installation · data stored on this computer</span>
+        </div>
+        <div class="footer-col">
+          <h5>Platform</h5>
+          <a href="business/dashboard.html">Owner dashboard</a>
+          <a href="operator/dashboard.html">Driver dashboard</a>
+          <a href="admin/dashboard.html">Admin console</a>
+          <a href="business/matching.html">Freight matching</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="about.html">About SmartFreight</a>
+          <a href="contact.html">Contact</a>
+          <a href="index.html#how-it-works">How it works</a>
+          <a href="index.html#features">Features</a>
+        </div>
+        <div class="footer-col">
+          <h5>Get started</h5>
+          <a href="login.html">Sign in</a>
+          <a href="register.html">Create account</a>
+          <a href="contact.html">Report an issue</a>
+          <a href="about.html#scope">Project scope</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> SmartFreight. Local installation — not a commercial service.</span>
+        <span class="fb-links">
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="login.html">Login</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script>window.SF_BASE = '';</script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

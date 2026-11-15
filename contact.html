@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact SmartFreight — Support &amp; feedback</title>
+  <meta name="description" content="Send feedback or report an issue with this local SmartFreight installation. Messages are stored in the administrator's inbox.">
+  <meta name="theme-color" content="#800020">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><i data-lucide="truck"></i></span>
+          <span class="brand-text">SmartFreight<small>Logistics platform</small></span>
+        </a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="index.html#how-it-works">How It Works</a>
+          <a href="index.html#features">Features</a>
+          <a href="about.html">About</a>
+          <a href="contact.html" class="active">Contact</a>
+        </div>
+        <div class="nav-actions" data-auth-slot>
+          <a class="btn btn-ghost" href="login.html">Login</a>
+          <a class="btn" href="register.html">Get Started <i data-lucide="arrow-right"></i></a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <i data-lucide="menu"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav" id="mobileNav">
+        <a href="index.html">Home</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="index.html#features">Features</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-actions" data-auth-slot>
+          <a class="btn" href="login.html">Login</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a><i data-lucide="chevron-right"></i><span>Contact</span></div>
+        <span class="eyebrow"><span class="pill">Contact</span> Support &amp; feedback</span>
+        <h1>Talk to the SmartFreight team</h1>
+        <p>Questions about the matching model, the booking workflow or this installation? Send a message — it is stored locally for the administrator's inbox.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <h2 style="font-size:20px">Get in touch</h2>
+            <p class="muted" style="font-size:13px">This is a local installation, so there is no external support desk. The contact references below are placeholders; use the form to reach the administrator.</p>
+            <div class="contact-info mt-16">
+              <div class="contact-item">
+                <span class="ci-icon"><i data-lucide="mail"></i></span>
+                <div><b>Administrator inbox</b><span>Use the message form<br>Stored on this computer</span></div>
+              </div>
+              <div class="contact-item">
+                <span class="ci-icon"><i data-lucide="phone"></i></span>
+                <div><b>Support line</b><span>+91 90000 10101<br>Sample contact number</span></div>
+              </div>
+              <div class="contact-item">
+                <span class="ci-icon"><i data-lucide="map-pin"></i></span>
+                <div><b>Local installation</b><span>Coimbatore reference network<br>Runs on this computer</span></div>
+              </div>
+              <div class="contact-item">
+                <span class="ci-icon"><i data-lucide="clock"></i></span>
+                <div><b>Walkthroughs</b><span>Mon–Fri, 10:00–17:00 IST<br>Sample office hours</span></div>
+              </div>
+            </div>
+            <div class="notice mt-16"><i data-lucide="lock"></i><div>Do not send personal, financial or confidential information. Messages are stored in the local SQLite database.</div></div>
+          </div>
+
+          <div>
+            <div class="contact-form-card">
+              <div id="contactSuccess" class="notice success mb-16" hidden>
+                <i data-lucide="check-circle-2"></i>
+                <div><strong>Message logged.</strong> The administrator inbox now contains your message in the local database. No email was sent.</div>
+              </div>
+              <h3 style="font-size:16px">Send a message</h3>
+              <p class="muted small" style="margin-bottom:18px">Fields marked <span class="text-error">*</span> are required.</p>
+              <form id="contactForm" novalidate>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="label" for="cName">Full name <span class="req">*</span></label>
+                    <input class="input" id="cName" name="name" type="text" placeholder="Your name" data-validate="required|min:2" data-label="Full name">
+                    <div class="field-error" role="alert"></div>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="cEmail">Email <span class="req">*</span></label>
+                    <input class="input" id="cEmail" name="email" type="email" placeholder="you@company.com" data-validate="required|email">
+                    <div class="field-error" role="alert"></div>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="label" for="cCompany">Company <span class="hint">Optional</span></label>
+                    <input class="input" id="cCompany" name="company" type="text" placeholder="Company name">
+                    <div class="field-error" role="alert"></div>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="cSubject">Subject <span class="req">*</span></label>
+                    <select class="select" id="cSubject" name="subject" data-validate="required">
+                      <option value="" disabled selected>Select a topic</option>
+                      <option>General feedback</option>
+                      <option>Report an issue</option>
+                      <option>Partnership enquiry</option>
+                      <option>Data &amp; privacy question</option>
+                      <option>Matching model question</option>
+                      <option>Other</option>
+                    </select>
+                    <div class="field-error" role="alert"></div>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label" for="cMessage">Message <span class="req">*</span></label>
+                  <textarea class="textarea" id="cMessage" name="message" rows="6" placeholder="Tell us what you think, what broke, or what you would improve…" data-validate="required|min:12" data-label="Message"></textarea>
+                  <div class="field-error" role="alert"></div>
+                </div>
+                <label class="check">
+                  <input type="checkbox" name="updates">
+                  <span>Keep me posted about future SmartFreight updates (no emails are actually sent).</span>
+                </label>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-lg"><i data-lucide="send"></i> <span class="btn-label">Send message</span></button>
+                </div>
+              </form>
+            </div>
+            <p class="tiny muted mt-12" style="text-align:center">Local form · stored in SQLite · no external API is called.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="card card-pad">
+          <div class="flex items-center justify-between gap-16 flex-wrap">
+            <div>
+              <h3 style="font-size:15px;margin-bottom:4px">Prefer to explore the platform yourself?</h3>
+              <p class="muted small" style="margin:0">Sign in to your owner or driver workspace, or create an account.</p>
+            </div>
+            <div class="flex gap-8 flex-wrap">
+              <a class="btn btn-secondary" href="login.html"><i data-lucide="log-in"></i> Sign in</a>
+              <a class="btn" href="index.html#features"><i data-lucide="arrow-right"></i> Explore the features</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true"><i data-lucide="truck"></i></span>
+            <span class="brand-text">SmartFreight<small>Logistics platform</small></span>
+          </a>
+          <p>An intelligent freight matching and urban logistics platform connecting owners with drivers. Data is stored in SQLite on this computer.</p>
+          <span class="illustrative-note"><i data-lucide="server"></i> Local installation · data stored on this computer</span>
+        </div>
+        <div class="footer-col">
+          <h5>Platform</h5>
+          <a href="business/dashboard.html">Owner dashboard</a>
+          <a href="operator/dashboard.html">Driver dashboard</a>
+          <a href="admin/dashboard.html">Admin console</a>
+          <a href="business/matching.html">Freight matching</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="about.html">About SmartFreight</a>
+          <a href="contact.html">Contact</a>
+          <a href="index.html#how-it-works">How it works</a>
+          <a href="index.html#features">Features</a>
+        </div>
+        <div class="footer-col">
+          <h5>Get started</h5>
+          <a href="login.html">Sign in</a>
+          <a href="register.html">Create account</a>
+          <a href="about.html#scope">Application scope</a>
+          <a href="contact.html">Report an issue</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> SmartFreight. Local installation — not a commercial service.</span>
+        <span class="fb-links"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Login</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script>window.SF_BASE = '';</script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

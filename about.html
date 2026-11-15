@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About SmartFreight — Local freight marketplace</title>
+  <meta name="description" content="Learn how SmartFreight matches owner freight with driver capacity using transparent scoring, maps and a local SQLite database.">
+  <meta name="theme-color" content="#800020">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><i data-lucide="truck"></i></span>
+          <span class="brand-text">SmartFreight<small>Logistics platform</small></span>
+        </a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="index.html#how-it-works">How It Works</a>
+          <a href="index.html#features">Features</a>
+          <a href="about.html" class="active">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-actions" data-auth-slot>
+          <a class="btn btn-ghost" href="login.html">Login</a>
+          <a class="btn" href="register.html">Get Started <i data-lucide="arrow-right"></i></a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <i data-lucide="menu"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav" id="mobileNav">
+        <a href="index.html">Home</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="index.html#features">Features</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-actions" data-auth-slot>
+          <a class="btn" href="login.html">Login</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a><i data-lucide="chevron-right"></i><span>About SmartFreight</span>
+        </div>
+        <span class="eyebrow"><span class="pill">About</span> A working local installation</span>
+        <h1>Freight coordination that explains itself.</h1>
+        <p>SmartFreight shows how intelligent matching, transparent vehicle data and honest analytics can reduce empty journeys and make urban freight easier to coordinate.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="section-kicker">The problem</span>
+            <h2>Empty trucks and fragmented demand</h2>
+            <p class="muted">Owners often book transport through phone calls and informal networks. Drivers, meanwhile, return from a delivery with an empty vehicle because finding a compatible load in time is difficult.</p>
+            <p class="muted">The result is avoidable cost, under-used fleets and unnecessary emissions. SmartFreight offers a focused alternative: one place to describe freight, compare vehicle compatibility and follow a booking from request to delivery.</p>
+            <div class="notice mt-16"><i data-lucide="info"></i><div>This is a local installation, not a production marketplace. Data is stored in SQLite on this computer. It has no real payments and no live GPS tracking.</div></div>
+          </div>
+          <div class="about-values">
+            <article class="value-card">
+              <div class="vc-num">01</div>
+              <h3>Transparent scoring</h3>
+              <p>Four weighted factors, a visible breakdown and a plain-language explanation for every recommendation.</p>
+            </article>
+            <article class="value-card">
+              <div class="vc-num">02</div>
+              <h3>Safety first</h3>
+              <p>Under-capacity vehicles are blocked. A high route score can never compensate for a payload limitation.</p>
+            </article>
+            <article class="value-card">
+              <div class="vc-num">03</div>
+              <h3>Honest data</h3>
+              <p>Reference distances, simulated tracking and estimated emissions are always labelled as such.</p>
+            </article>
+            <article class="value-card">
+              <div class="vc-num">04</div>
+              <h3>Three workspaces</h3>
+              <p>Owner, driver and administrator dashboards with role-based navigation and workflows.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="scope">
+      <div class="container">
+        <div class="section-head left">
+          <span class="section-kicker">Scope of the application</span>
+          <h2>What is actually implemented</h2>
+          <p>Here is exactly what works and where the deliberate limits are.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card card-pad">
+            <h3 style="font-size:15px"><i data-lucide="check-circle-2" style="width:17px;height:17px;vertical-align:-3px;color:#16865C"></i> Working functionality</h3>
+            <ul class="stack-sm mt-12">
+              <li class="flex gap-8 items-start"><i data-lucide="check" style="width:15px;height:15px;color:#16865C;flex:none;margin-top:3px"></i><span class="small">Owner, driver and administrator accounts with scrypt-hashed passwords, HttpOnly server sessions and role guards.</span></li>
+              <li class="flex gap-8 items-start"><i data-lucide="check" style="width:15px;height:15px;color:#16865C;flex:none;margin-top:3px"></i><span class="small">Freight creation, fleet CRUD, applications, confirmation, driver assignment and six-stage delivery updates.</span></li>
+              <li class="flex gap-8 items-start"><i data-lucide="check" style="width:15px;height:15px;color:#16865C;flex:none;margin-top:3px"></i><span class="small">Weighted 100-point matching engine with category thresholds, duplicate-prevention and capacity hard blocks.</span></li>
+              <li class="flex gap-8 items-start"><i data-lucide="check" style="width:15px;height:15px;color:#16865C;flex:none;margin-top:3px"></i><span class="small">Return-load suggestions, analytics, Chart.js visualisations and CSV exports.</span></li>
+              <li class="flex gap-8 items-start"><i data-lucide="check" style="width:15px;height:15px;color:#16865C;flex:none;margin-top:3px"></i><span class="small">Leaflet + OpenStreetMap maps with optional free OSRM routing and clearly labelled fallbacks.</span></li>
+              <li class="flex gap-8 items-start"><i data-lucide="check" style="width:15px;height:15px;color:#16865C;flex:none;margin-top:3px"></i><span class="small">Search, sorting, filters, modals, toasts, confirmations, validation, empty states and responsive layouts.</span></li>
+            </ul>
+          </div>
+          <div class="card card-pad">
+            <h3 style="font-size:15px"><i data-lucide="info" style="width:17px;height:17px;vertical-align:-3px;color:#E6A23C"></i> Deliberate limitations</h3>
+            <ul class="stack-sm mt-12">
+              <li class="flex gap-8 items-start"><i data-lucide="minus" style="width:15px;height:15px;color:#E6A23C;flex:none;margin-top:3px"></i><span class="small">This installation is intended for localhost use. It has no email verification, password-recovery email or external identity provider.</span></li>
+              <li class="flex gap-8 items-start"><i data-lucide="minus" style="width:15px;height:15px;color:#E6A23C;flex:none;margin-top:3px"></i><span class="small">No payments, invoicing or document uploads — the focus is matching, booking and delivery flow.</span></li>
+              <li class="flex gap-8 items-start"><i data-lucide="minus" style="width:15px;height:15px;color:#E6A23C;flex:none;margin-top:3px"></i><span class="small">Vehicle movement on the map is simulated between city coordinates. It is not live GPS.</span></li>
+              <li class="flex gap-8 items-start"><i data-lucide="minus" style="width:15px;height:15px;color:#E6A23C;flex:none;margin-top:3px"></i><span class="small">Road distances use either the public OSRM routing service or a labelled reference estimate. They are not traffic-aware.</span></li>
+              <li class="flex gap-8 items-start"><i data-lucide="minus" style="width:15px;height:15px;color:#E6A23C;flex:none;margin-top:3px"></i><span class="small">Sustainability numbers are planning estimates based on stated assumptions, not audited impact.</span></li>
+              <li class="flex gap-8 items-start"><i data-lucide="minus" style="width:15px;height:15px;color:#E6A23C;flex:none;margin-top:3px"></i><span class="small">Companies, drivers, vehicles and testimonials in the starter dataset are sample content.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Illustrative team</span>
+          <h2>Designed like a funded logistics product</h2>
+          <p>Sample personas representing the disciplines behind the platform. These are not real team members.</p>
+        </div>
+        <div class="team-grid">
+          <div class="team-card"><div class="av">AM</div><b>Product &amp; logistics</b><span>Workflow design · illustrative</span></div>
+          <div class="team-card"><div class="av">RK</div><b>Frontend engineering</b><span>Vanilla JS architecture · illustrative</span></div>
+          <div class="team-card"><div class="av">AK</div><b>Data &amp; analytics</b><span>Matching model · illustrative</span></div>
+          <div class="team-card"><div class="av">PS</div><b>UI/UX research</b><span>Design system · illustrative</span></div>
+        </div>
+        <div class="notice mt-24"><i data-lucide="server"></i><div>Built with HTML5, CSS3, vanilla JavaScript, a Node HTTP server, SQLite, Leaflet, Chart.js, Lucide icons and OpenStreetMap. No React, Angular, Firebase or paid API is used.</div></div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Explore the full workflow</h2>
+            <p>Sign in as an owner or driver, or create an account, and run the booking workflow end to end.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-lg btn-secondary" href="login.html"><i data-lucide="log-in"></i> Sign in</a>
+            <a class="btn btn-lg" style="background:#fff;color:#800020" href="contact.html"><i data-lucide="mail"></i> Contact the team</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true"><i data-lucide="truck"></i></span>
+            <span class="brand-text">SmartFreight<small>Logistics platform</small></span>
+          </a>
+          <p>An intelligent freight matching and urban logistics platform connecting owners with drivers. Data is stored in SQLite on this computer.</p>
+          <span class="illustrative-note"><i data-lucide="server"></i> Local installation · data stored on this computer</span>
+        </div>
+        <div class="footer-col">
+          <h5>Platform</h5>
+          <a href="business/dashboard.html">Owner dashboard</a>
+          <a href="operator/dashboard.html">Driver dashboard</a>
+          <a href="admin/dashboard.html">Admin console</a>
+          <a href="business/matching.html">Freight matching</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="about.html">About SmartFreight</a>
+          <a href="contact.html">Contact</a>
+          <a href="index.html#how-it-works">How it works</a>
+          <a href="index.html#features">Features</a>
+        </div>
+        <div class="footer-col">
+          <h5>Get started</h5>
+          <a href="login.html">Sign in</a>
+          <a href="register.html">Create account</a>
+          <a href="about.html#scope">Application scope</a>
+          <a href="contact.html">Report an issue</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> SmartFreight. Local installation — not a commercial service.</span>
+        <span class="fb-links"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Login</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script>window.SF_BASE = '';</script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

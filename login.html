@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — SmartFreight</title>
+  <meta name="description" content="Sign in to your SmartFreight owner, driver or administrator account.">
+  <meta name="theme-color" content="#800020">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="login">
+  <a class="skip-link" href="#loginMain">Skip to sign in</a>
+  <div class="auth-page">
+    <aside class="auth-aside">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><i data-lucide="truck"></i></span>
+          <span class="brand-text">SmartFreight<small>Logistics platform</small></span>
+        </a>
+        <div style="margin-top:48px">
+          <span class="eyebrow" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff"><span class="pill" style="background:#fff;color:#4D0013">Local</span> Owner and driver workspaces</span>
+          <h2>Move freight with clarity, not guesswork.</h2>
+          <p>Sign in to post freight as an owner, manage vehicles and deliveries as a driver, or administer the platform.</p>
+        </div>
+        <div class="auth-points">
+          <div class="auth-point">
+            <span class="ap-icon"><i data-lucide="sparkles"></i></span>
+            <div><b>Explainable matching</b><span>Weighted 100-point scores with capacity safety checks.</span></div>
+          </div>
+          <div class="auth-point">
+            <span class="ap-icon"><i data-lucide="route"></i></span>
+            <div><b>OpenStreetMap routes</b><span>OSRM road distances with honest fallback labelling.</span></div>
+          </div>
+          <div class="auth-point">
+            <span class="ap-icon"><i data-lucide="chart-no-axes-combined"></i></span>
+            <div><b>Operational analytics</b><span>Booking, utilisation and sustainability estimates.</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="auth-preview" aria-hidden="true">
+          <div class="ap-head"><span>Shipment TRK-3002</span><span>Simulated tracking</span></div>
+          <div class="ap-row"><span class="l"><i data-lucide="map-pin"></i> Coimbatore → Chennai</span><span class="r">In transit</span></div>
+          <div class="ap-row"><span class="l"><i data-lucide="truck"></i> TN 38 AB 4521 · 12 t</span><span class="r">On schedule</span></div>
+          <div class="ap-row"><span class="l"><i data-lucide="user-round"></i> Driver M. Selvakumar</span><span class="r">Assigned</span></div>
+        </div>
+        <p class="auth-aside-foot">Passwords are hashed in the local SQLite database. This app listens on localhost only.</p>
+      </div>
+    </aside>
+
+    <main class="auth-main" id="loginMain">
+      <div class="auth-card">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><i data-lucide="truck"></i></span>
+          <span class="brand-text">SmartFreight<small>Logistics platform</small></span>
+        </a>
+        <div class="auth-head">
+          <h1>Welcome back</h1>
+          <p>Sign in to your workspace to continue.</p>
+        </div>
+        <div id="sessionNotice" hidden></div>
+        <div id="setupNotice" hidden></div>
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="field">
+            <label class="label" for="email">Email address <span class="req">*</span></label>
+            <div class="input-icon">
+              <i data-lucide="mail"></i>
+              <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" data-validate="required|email" data-error="Enter a valid email address.">
+            </div>
+            <div class="field-error" role="alert"></div>
+          </div>
+          <div class="field">
+            <div class="label">
+              <label for="password">Password <span class="req">*</span></label>
+              <button type="button" class="btn-link tiny" id="forgotBtn">Forgot password?</button>
+            </div>
+            <div class="input-wrap">
+              <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" data-validate="required" data-error="Enter your password." style="padding-right:44px">
+              <button type="button" class="toggle-pass" data-target="password" aria-label="Show password"><i data-lucide="eye"></i></button>
+            </div>
+            <div class="field-error" role="alert"></div>
+          </div>
+          <div class="flex justify-between items-center gap-12" style="margin:2px 0 18px">
+            <label class="check"><input type="checkbox" id="remember" name="remember" checked> <span>Remember this session</span></label>
+          </div>
+          <button class="btn btn-block btn-lg" type="submit" id="loginBtn"><span class="btn-label">Sign in to dashboard</span></button>
+          <div class="auth-legal">Sessions use a secure HttpOnly cookie on this local server. Use a unique password, not a real work credential.</div>
+        </form>
+
+        <p class="auth-alt">New to SmartFreight? <a href="register.html">Create an owner or driver account</a></p>
+        <p class="auth-alt" style="margin-top:6px"><a href="index.html">← Back to the public site</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script>window.SF_BASE = '';</script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/auth.js"></script>
+</body>
+</html>

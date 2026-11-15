@@ -1,0 +1,5 @@
+node_modules/
+server/smartfreight.db
+server/smartfreight.db-*
+.env
+.vercel
