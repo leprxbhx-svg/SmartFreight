@@ -137,6 +137,14 @@
     </div>`;
   }
 
+  function roleSwitchMarkup(role) {
+    if (role === 'admin') return '';
+    const target = role === 'business' ? 'operator' : 'business';
+    const targetLabel = target === 'operator' ? 'Driver' : 'Owner';
+    const icon = target === 'operator' ? 'truck' : 'briefcase';
+    return `<button type="button" class="btn btn-secondary btn-sm role-switch" data-switch-role="${target}" title="Switch this browser between owner and driver workspaces">${SF.icon(icon)}<span class="rs-label">Switch to ${targetLabel}</span></button>`;
+  }
+
   function topbarMarkup(user) {
     return `
       <button type="button" class="icon-btn topbar-toggle" id="sidebarToggle" aria-label="Collapse or expand navigation" aria-expanded="false" title="Collapse or expand navigation">${SF.icon('menu')}</button>
@@ -151,7 +159,8 @@
         <div class="dropdown-menu" id="searchResults" hidden style="left:0;right:auto;width:100%;max-height:360px;overflow-y:auto"></div>
       </div>
       <div class="topbar-right">
-        <span class="badge badge-outline" title="Data is stored in this browser">${SF.icon('server')} Browser app</span>
+        ${roleSwitchMarkup(user.role)}
+        <span class="badge badge-outline role-badge" title="Data is stored in this browser">${SF.icon('server')} Browser app</span>
         ${SF.Notifications.menu(user)}
         <span class="topbar-divider"></span>
         <div class="dropdown" data-dropdown="user">
@@ -204,6 +213,7 @@
               </a>
               <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close navigation">${SF.icon('x')}</button>
             </div>
+            ${role === 'admin' ? '' : `<div class="sidebar-switch">${roleSwitchMarkup(role)}<span class="sidebar-switch-hint">${role === 'business' ? 'Viewing as Owner' : 'Viewing as Driver'} · same browser data</span></div>`}
             <div class="sidebar-scroll">${navMarkup(role)}</div>
             <div class="sidebar-foot">
               ${promoMarkup(role)}
@@ -328,7 +338,33 @@
         });
       }
 
+      this.bindRoleSwitch();
       SF.Store.on(() => this.refreshNav());
+    },
+
+    bindRoleSwitch() {
+      SF.$$('[data-switch-role]').forEach((btn) => {
+        if (btn.dataset.switchBound) return;
+        btn.dataset.switchBound = '1';
+        btn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          const target = btn.getAttribute('data-switch-role');
+          if (!target) return;
+          const original = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = `${SF.icon('loader')}<span class="rs-label">Switching…</span>`;
+          SF.icons();
+          try {
+            await SF.Api.switchToRole(target);
+            location.href = SF.Auth.roleHome(target);
+          } catch (err) {
+            btn.disabled = false;
+            btn.innerHTML = original;
+            SF.icons();
+            SF.toast('Switch failed', (err && err.message) || 'Unable to switch role.', 'error');
+          }
+        });
+      });
     },
 
     search(term, user) {
@@ -380,7 +416,8 @@
       if (!right) return;
       const user = SF.Store.find('users', this.user.id) || this.user;
       right.innerHTML = `
-        <span class="badge badge-outline" title="Data is stored in this browser">${SF.icon('server')} Browser app</span>
+        ${roleSwitchMarkup(user.role)}
+        <span class="badge badge-outline role-badge" title="Data is stored in this browser">${SF.icon('server')} Browser app</span>
         ${SF.Notifications.menu(user)}
         <span class="topbar-divider"></span>
         <div class="dropdown" data-dropdown="user">
@@ -416,6 +453,7 @@
         });
       });
       SF.Notifications.bind(user);
+      this.bindRoleSwitch();
       this.refreshNav();
       SF.icons();
     },

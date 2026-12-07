@@ -18,6 +18,10 @@ You can also register a new owner or driver account from `register.html`.
 
 Because this is a browser prototype, the owner and driver share the same stored data in the same browser. That means freight posted by the owner is visible to the driver, and booking/shipment updates are visible when you switch accounts.
 
+### Switch between Owner and Driver
+
+Every dashboard has a **Switch to Driver / Switch to Owner** button (in the top bar and the sidebar). It instantly signs in as the ready demo account for the other role, so you can move between both sides of the marketplace from one browser without logging out or re-entering a password. The same freight, bookings and tracking updates stay visible on both sides.
+
 ## Run locally
 
 Because this is a static site, you can serve the folder with any static file server:

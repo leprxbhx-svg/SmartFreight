@@ -115,6 +115,24 @@ body.sidebar-collapsed .nav-group { margin-bottom: 10px; }
 .topbar-user .tu-meta span { font-size: 10px; color: var(--muted); text-transform: capitalize; }
 .topbar-user > svg { width: 14px; height: 14px; color: var(--muted-2); }
 
+/* Owner ⇄ Driver quick switch */
+.role-switch {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  border-radius: 9px; font-weight: 600;
+}
+.role-switch svg { width: 14px; height: 14px; }
+.role-switch:disabled { opacity: 0.7; cursor: progress; }
+.sidebar-switch {
+  margin: 0 12px 12px; padding: 10px; border: 1px solid var(--border); border-radius: 10px;
+  background: linear-gradient(180deg, #fff, #FAF7F9); display: flex; flex-direction: column; gap: 6px;
+}
+.sidebar-switch .role-switch { width: 100%; justify-content: center; }
+.sidebar-switch-hint { font-size: 10px; line-height: 1.4; color: var(--muted-2); text-align: center; }
+body.sidebar-collapsed .sidebar .sidebar-switch { padding: 6px; }
+body.sidebar-collapsed .sidebar .sidebar-switch .role-switch .rs-label,
+body.sidebar-collapsed .sidebar .sidebar-switch-hint { display: none; }
+body.sidebar-collapsed .sidebar .sidebar-switch .role-switch { padding: 8px; }
+
 /* Dropdown */
 .dropdown { position: relative; }
 .dropdown-menu {

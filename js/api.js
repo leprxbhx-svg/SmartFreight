@@ -341,6 +341,28 @@
       return { ok: true };
     },
 
+    /*
+     * One-click demo role switch used by the header toggle.
+     * Signs the current browser in as the ready demo account for the target
+     * role (owner ⇄ driver) so both sides of the marketplace stay visible
+     * from a single session without re-entering credentials.
+     */
+    async switchToRole(role) {
+      const target = role === 'operator' ? 'operator' : 'business';
+      const demo = DEMO_ACCOUNTS.find((d) => d.role === target);
+      if (!demo) return bad('No demo account is configured for that role.');
+      await ensureSeedScript();
+      const raw = loadRawOrSeed();
+      await ensureDemoAccounts(raw);
+      const user = raw.users.find((u) => cleanEmail(u.email) === cleanEmail(demo.email) && u.active !== false);
+      if (!user) return bad('The demo account for that role is unavailable.');
+      user.lastLoginAt = nowIso();
+      writeRaw(raw);
+      setSessionId(user.id);
+      activate(raw, user);
+      return { ok: true, user: publicUser(user) };
+    },
+
     async updateProfile(patch) {
       const raw = loadRawOrSeed();
       const session = findRawUser(raw, sessionId());
