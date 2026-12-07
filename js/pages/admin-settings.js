@@ -72,7 +72,7 @@
         setTimeout(() => location.reload(), 650);
       } catch (err) {
         SF.setBusy(confirmBtn, false);
-        SF.toast('Reset failed', err.message || 'The server rejected the reset.', 'error');
+        SF.toast('Reset failed', err.message || 'The reset could not be completed.', 'error');
       }
     });
     setTimeout(() => input.focus(), 80);
@@ -82,13 +82,13 @@
     const count = routeCacheCount();
     const ok = await SF.confirm({
       title: 'Clear route cache?',
-      message: 'Cached road-route responses from the public OSRM routing service will be removed from this computer.',
+      message: 'Cached road-route responses from the public OSRM routing service will be removed from this browser.',
       confirmText: 'Clear route cache',
       cancelText: 'Keep cache',
       icon: 'map-off',
       note: count
         ? `${count} cached route${count === 1 ? '' : 's'} will be deleted. Maps will fall back to a clearly labelled straight-line estimate until new routes load.`
-        : 'There are no cached routes on this computer right now.'
+        : 'There are no cached routes in this browser right now.'
     });
     if (!ok) return;
     try { localStorage.removeItem(ROUTE_CACHE_KEY); } catch (e) { /* storage may be blocked */ }
@@ -96,7 +96,7 @@
       type: 'system', icon: 'map-off', actorName: SF.Store.currentUser()?.company || 'Administrator',
       role: 'admin', message: `cleared ${count} cached route${count === 1 ? '' : 's'} from the map cache.`
     });
-    SF.toast('Route cache cleared', count ? `${count} cached route${count === 1 ? '' : 's'} removed from this computer.` : 'The route cache was already empty.', 'success');
+    SF.toast('Route cache cleared', count ? `${count} cached route${count === 1 ? '' : 's'} removed from this browser.` : 'The route cache was already empty.', 'success');
     api.render();
   }
 
@@ -125,10 +125,10 @@
       })}
 
       ${SF.Page.statGrid([
-        SF.statCard({ label: 'Dataset size', value: payloadKb + ' KB', icon: 'database', foot: `${SF.icon('layers')} SQLite database on this computer` }),
+        SF.statCard({ label: 'Dataset size', value: payloadKb + ' KB', icon: 'database', foot: `${SF.icon('layers')} Browser storage in this browser` }),
         SF.statCard({ label: 'Users and vehicles', value: `${SF.num(stats.totalUsers)} / ${SF.num(stats.totalVehicles)}`, icon: 'users', tone: 'blue', foot: `${SF.icon('truck')} ${stats.availableVehicles} vehicles available` }),
         SF.statCard({ label: 'Freight and bookings', value: `${SF.num(stats.totalFreights)} / ${SF.num(stats.totalBookings)}`, icon: 'package', tone: 'green', foot: `${SF.icon('clock')} ${stats.pendingBookings} pending applications` }),
-        SF.statCard({ label: 'Route cache', value: SF.num(cacheCount) + ' routes', icon: 'map', tone: 'amber', foot: `${SF.icon('info')} OSRM responses cached on this computer` })
+        SF.statCard({ label: 'Route cache', value: SF.num(cacheCount) + ' routes', icon: 'map', tone: 'amber', foot: `${SF.icon('info')} OSRM responses cached in this browser` })
       ])}
 
       <div class="grid-main mt-16">
@@ -155,7 +155,7 @@
                 <div class="field">
                   <label class="label" for="adminEmail">Sign-in email</label>
                   <input class="input" id="adminEmail" name="email" type="email" value="${SF.attr(user.email || '')}" readonly aria-readonly="true">
-                  <div class="help-text">Your sign-in email is fixed. Contact the server owner if it must change.</div>
+                  <div class="help-text">Your sign-in email is fixed for this account.</div>
                 </div>
                 <div class="field">
                   <label class="label" for="adminPhone">Phone <span class="req">*</span></label>
@@ -189,7 +189,7 @@
           </form>
 
           <form class="card" id="adminPasswordForm" novalidate>
-            <div class="card-head"><div><h3>Change password</h3><p>Hashed with scrypt on the local server</p></div></div>
+            <div class="card-head"><div><h3>Change password</h3><p>Hashed in your browser</p></div></div>
             <div class="card-body">
               <div class="field-row">
                 <div class="field">
@@ -208,7 +208,7 @@
                 <input class="input" id="adminConfirmPassword" name="confirmPassword" type="password" autocomplete="new-password" data-validate="required" data-error="Repeat the new password.">
                 <div class="field-error" role="alert"></div>
               </div>
-              <div class="notice warning">${SF.icon('shield-alert')}<div><b>Local app.</b> Passwords are hashed in the SQLite database, but this is still a single-machine app rather than a public production service.</div></div>
+              <div class="notice warning">${SF.icon('shield-alert')}<div><b>Front-end app.</b> Passwords are hashed in browser storage. This is a demonstration app, not a production identity service.</div></div>
               <button type="submit" class="btn btn-block mt-12">${SF.icon('key-round')} Update password</button>
             </div>
           </form>
@@ -232,7 +232,7 @@
         <div class="stack">
           <section class="card">
             <div class="card-head">
-              <div><h3>Stored data</h3><p>SQLite database on this computer</p></div>
+              <div><h3>Stored data</h3><p>Browser storage in this browser</p></div>
               <span class="badge ${data.meta && data.meta.sample ? 'badge-success' : 'badge-warning'}">${SF.icon('database')} ${data.meta && data.meta.sample ? 'Starter dataset' : 'Live data'}</span>
             </div>
             <div class="card-body">
@@ -240,7 +240,7 @@
                 ${SF.detailItem('Dataset version', String(data.version || 1))}
                 ${SF.detailItem('Approx. size', payloadKb + ' KB')}
                 ${SF.detailItem('Seeded at', seeded ? SF.fmtDateTime(seeded) : '—')}
-                ${SF.detailItem('Database', 'server/smartfreight.db', 'mono')}
+                ${SF.detailItem('Storage', 'localStorage', 'mono')}
                 ${SF.detailItem('Users', SF.num(stats.totalUsers))}
                 ${SF.detailItem('Vehicles', SF.num(stats.totalVehicles))}
                 ${SF.detailItem('Freight', SF.num(stats.totalFreights))}
@@ -255,7 +255,7 @@
           </section>
 
           <section class="card">
-            <div class="card-head"><div><h3>Map route cache</h3><p>OSRM responses cached on this computer</p></div></div>
+            <div class="card-head"><div><h3>Map route cache</h3><p>OSRM responses cached in this browser</p></div></div>
             <div class="card-body">
               <div class="detail-grid">
                 ${SF.detailItem('Cached routes', SF.num(cacheCount))}
@@ -269,8 +269,8 @@
           <section class="card">
             <div class="card-head"><div><h3>Limitations</h3><p>Read before relying on the data</p></div></div>
             <div class="card-body stack-sm">
-              <p class="small" style="margin:0">${SF.icon('shield-check')} <b>Authentication:</b> passwords are scrypt-hashed and sessions are HttpOnly cookies on the local server. The server binds to localhost only.</p>
-              <p class="small" style="margin:0">${SF.icon('database')} <b>Data:</b> records live in a SQLite file on this computer. Back it up by exporting JSON.</p>
+              <p class="small" style="margin:0">${SF.icon('shield-check')} <b>Authentication:</b> passwords are hashed in browser storage and the session is remembered locally in this browser.</p>
+              <p class="small" style="margin:0">${SF.icon('database')} <b>Data:</b> records live in this browser's localStorage. Back them up by exporting JSON.</p>
               <p class="small" style="margin:0">${SF.icon('map')} <b>Maps:</b> vehicle positions are simulated, never live GPS. Routes use OSRM or a labelled estimate.</p>
               <p class="small" style="margin:0">${SF.icon('calculator')} <b>Analytics:</b> revenue, fuel and CO₂ figures are illustrative estimates with stated assumptions.</p>
               <div class="divider"></div>
@@ -306,7 +306,7 @@
           SF.toast('Account not saved', res.error, 'error');
           return;
         }
-        SF.toast('Account saved', 'Administrator details were updated on the server.', 'success');
+        SF.toast('Account saved', 'Administrator details were updated in this browser.', 'success');
         api.refresh();
       });
       profileForm?.addEventListener('reset', () => setTimeout(() => SF.clearErrors(profileForm), 0));

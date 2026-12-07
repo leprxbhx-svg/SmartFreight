@@ -141,7 +141,7 @@
           </tbody></table></div>
         </div>` : ''}
 
-        <p class="inline-note">${SF.icon('flask-conical')} Availability, bookings and revenue are records stored on this computer.</p>`,
+        <p class="inline-note">${SF.icon('flask-conical')} Availability, bookings and revenue are records stored in this browser.</p>`,
       footer: `<button type="button" class="btn btn-secondary" data-close>Close</button>
         <button type="button" class="btn ${v.available ? 'btn-outline-danger' : ''}" data-toggle-vehicle>${SF.icon(v.available ? 'pause-circle' : 'check-circle-2')} Mark ${v.available ? 'unavailable' : 'available'}</button>`
     });

@@ -91,7 +91,7 @@
         SF.setBusy(btn, false);
         form.reset();
         SF.clearErrors(form);
-        SF.toast('Message sent', 'The administrator inbox has received your message.', 'success');
+        SF.toast('Message sent', 'The message was saved in this browser’s administrator activity feed.', 'success');
         const success = document.getElementById('contactSuccess');
         if (success) {
           success.hidden = false;

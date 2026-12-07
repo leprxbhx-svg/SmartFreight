@@ -1,14 +1,15 @@
 /* ==========================================================================
-   SmartFreight — server-backed data cache
-   Reads are synchronous from the hydrated cache; writes are applied locally
-   and queued to the local SQLite API in atomic batches.
+   SmartFreight — browser data store
+   The full dataset lives in localStorage. Pages read a role-scoped view so
+   real owner/driver accounts do not see the administrator's sample records.
    ========================================================================== */
 (function (SF) {
   'use strict';
 
   const COLLECTIONS = ['users', 'vehicles', 'freights', 'bookings', 'activities', 'notifications'];
   const PREFIX = { users: 'U', vehicles: 'VH', freights: 'FR', bookings: 'BK', activities: 'AC', notifications: 'NT' };
-  let cache = null;
+  let raw = null;
+  let view = null;
   let current = null;
   let hydrated = false;
   const listeners = [];
@@ -27,39 +28,124 @@
     return next;
   }
 
-  function notifyListeners() {
-    window.dispatchEvent(new CustomEvent('sf:data', { detail: { at: Date.now() } }));
-    listeners.forEach((fn) => { try { fn(cache); } catch (err) { console.error(err); } });
+  function publicUser(user) {
+    if (!user) return null;
+    const copy = Object.assign({}, user);
+    delete copy.password;
+    delete copy.passwordHash;
+    delete copy.passwordSalt;
+    return copy;
   }
 
-  function applyLocal(collection, mutate) {
-    Store.init();
-    mutate(cache[collection]);
-    notifyListeners();
+  function scopedView(source, user) {
+    const base = {
+      version: source.version,
+      meta: source.meta,
+      users: [],
+      vehicles: [],
+      freights: [],
+      bookings: [],
+      activities: [],
+      notifications: []
+    };
+    if (!user) return base;
+
+    if (user.role === 'admin') {
+      return Object.assign({}, source, { users: source.users.map(publicUser) });
+    }
+
+    const realIds = new Set(source.users.filter((u) => !u.sample).map((u) => u.id));
+
+    if (user.role === 'business') {
+      const freights = source.freights.filter((f) => f.businessId === user.id);
+      const bookings = source.bookings.filter((b) => b.businessId === user.id);
+      const bookingFreightIds = new Set(bookings.map((b) => b.freightId));
+      return {
+        version: source.version,
+        meta: source.meta,
+        users: source.users
+          .filter((u) => u.id === user.id || (u.role === 'operator' && !u.sample))
+          .map(publicUser),
+        vehicles: source.vehicles.filter((v) => realIds.has(v.operatorId)),
+        freights: freights.filter((f) => f.businessId === user.id || bookingFreightIds.has(f.id)),
+        bookings,
+        activities: source.activities.filter((a) => a.actorId === user.id),
+        notifications: source.notifications.filter((n) => n.userId === user.id)
+      };
+    }
+
+    if (user.role === 'operator') {
+      const myBookings = source.bookings.filter((b) => b.operatorId === user.id);
+      const bookedFreightIds = new Set(myBookings.map((b) => b.freightId));
+      return {
+        version: source.version,
+        meta: source.meta,
+        users: source.users
+          .filter((u) => u.id === user.id || (u.role === 'business' && !u.sample))
+          .map(publicUser),
+        vehicles: source.vehicles.filter((v) => v.operatorId === user.id),
+        freights: source.freights.filter((f) =>
+          bookedFreightIds.has(f.id) || (f.status === 'open' && realIds.has(f.businessId))
+        ),
+        bookings: myBookings,
+        activities: source.activities.filter((a) => a.actorId === user.id),
+        notifications: source.notifications.filter((n) => n.userId === user.id)
+      };
+    }
+
+    return Object.assign({}, base, { users: [publicUser(user)] });
+  }
+
+  function notifyListeners() {
+    window.dispatchEvent(new CustomEvent('sf:data', { detail: { at: Date.now() } }));
+    listeners.forEach((fn) => { try { fn(view); } catch (err) { console.error(err); } });
+  }
+
+  function persist() {
+    if (SF.Api && typeof SF.Api.persist === 'function') SF.Api.persist();
+  }
+
+  function recompute() {
+    view = scopedView(raw || emptyData(), current);
+    hydrated = !!raw;
+    return view;
   }
 
   const Store = {
     COLLECTIONS,
 
     init() {
-      if (!cache) cache = emptyData();
-      return cache;
-    },
-
-    hydrate(data) {
-      cache = normalize(data);
-      hydrated = true;
-      notifyListeners();
-      return cache;
+      if (!raw) raw = emptyData();
+      if (!view) recompute();
+      return view;
     },
 
     hydrated() { return hydrated; },
 
-    data() { return this.init(); },
+    /** Replace the full dataset and the signed-in user. */
+    setRaw(data, user) {
+      raw = normalize(data);
+      current = user && user.active !== false ? user : null;
+      recompute();
+      notifyListeners();
+      return view;
+    },
+
+    /** Backwards-compatible alias used by older page code. */
+    hydrate(data) {
+      raw = normalize(data);
+      recompute();
+      notifyListeners();
+      return view;
+    },
+
+    raw() { return raw || emptyData(); },
+
+    data() { this.init(); return view; },
 
     all(collection) {
       this.init();
-      return cache[collection] || [];
+      return view[collection] || [];
     },
 
     find(collection, id) {
@@ -76,39 +162,38 @@
       if (!rec.id) rec.id = SF.uid(PREFIX[collection] || 'REC');
       if (!rec.createdAt) rec.createdAt = new Date().toISOString();
       rec.updatedAt = rec.updatedAt || rec.createdAt;
-      cache[collection].unshift(rec);
+      raw[collection].unshift(rec);
+      recompute();
+      persist();
       notifyListeners();
-      SF.Api.enqueue({ type: 'insert', collection, record: rec });
       return rec;
     },
 
     update(collection, id, patch) {
       this.init();
-      const idx = cache[collection].findIndex((x) => x.id === id);
+      const idx = raw[collection].findIndex((x) => x.id === id);
       if (idx === -1) return null;
       const stamped = Object.assign({}, patch, { updatedAt: new Date().toISOString() });
-      cache[collection][idx] = Object.assign({}, cache[collection][idx], stamped);
+      raw[collection][idx] = Object.assign({}, raw[collection][idx], stamped);
+      recompute();
+      persist();
       notifyListeners();
-      SF.Api.enqueue({ type: 'update', collection, id, patch: stamped });
-      return cache[collection][idx];
+      return raw[collection][idx];
     },
 
-    /* Update the in-memory cache without sending another mutation. */
+    /** Update the stored record without adding a mutation marker. */
     applyLocal(collection, id, patch) {
-      const idx = this.all(collection).findIndex((x) => x.id === id);
-      if (idx === -1) return null;
-      cache[collection][idx] = Object.assign({}, cache[collection][idx], patch);
-      notifyListeners();
-      return cache[collection][idx];
+      return this.update(collection, id, patch);
     },
 
     remove(collection, id) {
       this.init();
-      const before = cache[collection].length;
-      cache[collection] = cache[collection].filter((x) => x.id !== id);
-      if (cache[collection].length === before) return false;
+      const before = raw[collection].length;
+      raw[collection] = raw[collection].filter((x) => x.id !== id);
+      if (raw[collection].length === before) return false;
+      recompute();
+      persist();
       notifyListeners();
-      SF.Api.enqueue({ type: 'remove', collection, id });
       return true;
     },
 
@@ -117,17 +202,21 @@
       return existing ? this.update(collection, record.id, record) : this.insert(collection, record);
     },
 
-    save() { notifyListeners(); },
+    save() { recompute(); persist(); notifyListeners(); },
 
     exportAll() {
-      const copy = JSON.parse(JSON.stringify(this.data()));
+      const source = current && current.role === 'admin' ? (raw || emptyData()) : (view || emptyData());
+      const copy = JSON.parse(JSON.stringify(source));
+      copy.users = (copy.users || []).map(publicUser);
       copy.exportedAt = new Date().toISOString();
       return copy;
     },
 
     /* ------------------------------ Session ------------------------------ */
     setCurrentUser(user) {
-      current = user || null;
+      current = user && user.active !== false ? user : null;
+      if (raw) recompute();
+      notifyListeners();
     },
 
     currentUser() {
@@ -199,12 +288,13 @@
     markNotificationsRead(userId) {
       this.init();
       let changed = false;
-      cache.notifications.forEach((n) => {
+      raw.notifications.forEach((n) => {
         if (n.userId === userId && !n.read) { n.read = true; changed = true; }
       });
       if (changed) {
+        recompute();
+        persist();
         notifyListeners();
-        SF.Api.enqueue({ type: 'markRead', userId });
       }
     },
 

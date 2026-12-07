@@ -200,7 +200,7 @@
                 ${SF.detailItem('Cancelled bookings', stats.cancelledBookings)}
               </div>
               <div class="divider"></div>
-              <p class="inline-note" style="margin:0">${SF.icon('flask-conical')} All records are fictional and stored on this computer.</p>
+              <p class="inline-note" style="margin:0">${SF.icon('flask-conical')} All records are fictional and stored in this browser.</p>
             </div>
           </section>
         </div>

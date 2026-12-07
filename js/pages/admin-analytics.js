@@ -1,6 +1,6 @@
 /* ==========================================================================
    SmartFreight — admin: analytics with exactly five illustrative charts
-   All figures come from records stored on the local server.
+   All figures come from records stored in this browser.
    ========================================================================== */
 (function (SF) {
   'use strict';
@@ -308,7 +308,7 @@
         </div>
       </section>
 
-      ${SF.demoNote(`All five charts use ${SF.num(freights.length)} freight records, ${SF.num(bookings.length)} bookings and ${SF.num(vehicles.length)} vehicles stored on this computer. Estimates are illustrative and are not audited environmental or financial metrics.`)}
+      ${SF.demoNote(`All five charts use ${SF.num(freights.length)} freight records, ${SF.num(bookings.length)} bookings and ${SF.num(vehicles.length)} vehicles stored in this browser. Estimates are illustrative and are not audited environmental or financial metrics.`)}
     `;
 
     setTimeout(() => drawCharts(freights, bookings, vehicles), 40);

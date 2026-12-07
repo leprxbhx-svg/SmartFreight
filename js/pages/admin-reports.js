@@ -6,7 +6,7 @@
 
   function downloadJSON() {
     const data = SF.Store.exportAll();
-    data.note = 'SmartFreight platform backup. Starter records are sample content; live records are stored in SQLite on this computer.';
+    data.note = 'SmartFreight platform backup. Starter records are sample content; live records are stored in this browser.';
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -113,7 +113,7 @@
         </div>
         <span>LOCAL</span>
       </div>
-      <p class="print-note">The starter records are sample content; live records are stored in SQLite on this computer. Financial and sustainability figures are illustrative estimates, not audited metrics. Authentication is not production-grade.</p>
+      <p class="print-note">The starter records are sample content; live records are stored in this browser. Financial and sustainability figures are illustrative estimates, not audited metrics. Authentication is not production-grade.</p>
 
       <h2>Platform snapshot</h2>
       <table class="print-table">
@@ -202,7 +202,7 @@
 
       <section class="card mt-16">
         <div class="card-head">
-          <div><h3>Report library</h3><p>Each CSV contains the current records on this computer, including any changes you have made.</p></div>
+          <div><h3>Report library</h3><p>Each CSV contains the current records in this browser, including any changes you have made.</p></div>
           <span class="badge badge-outline">${SF.icon('download')} One click exports</span>
         </div>
         <div class="card-body">
@@ -246,7 +246,7 @@
 
         <div class="stack">
           <section class="card">
-            <div class="card-head"><div><h3>Dataset snapshot</h3><p>What is stored on this computer</p></div></div>
+            <div class="card-head"><div><h3>Dataset snapshot</h3><p>What is stored in this browser</p></div></div>
             <div class="card-body">
               <div class="detail-grid">
                 ${SF.detailItem('Dataset version', String(data.version || 1))}

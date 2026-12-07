@@ -103,7 +103,7 @@
 
   SF.copy = async function (text, label) {
     const ok = await SF.copyToClipboard(text);
-    SF.toast(ok ? 'Copied' : 'Copy failed', ok ? `${label || 'Value'} copied to clipboard: ${text}` : 'Clipboard access is blocked on this computer.', ok ? 'success' : 'error');
+    SF.toast(ok ? 'Copied' : 'Copy failed', ok ? `${label || 'Value'} copied to clipboard: ${text}` : 'Clipboard access is blocked in this browser.', ok ? 'success' : 'error');
     return ok;
   };
 

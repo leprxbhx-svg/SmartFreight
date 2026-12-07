@@ -6,7 +6,7 @@
 
   const Page = {
     /**
-     * Load the server session and data, guard the page role, build the shell,
+     * Load the browser session and data, guard the page role, build the shell,
      * then render page content. render(user, api) must return an HTML string.
      */
     async boot(role, render) {

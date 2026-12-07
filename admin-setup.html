@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Administrator setup — SmartFreight</title>
-  <meta name="description" content="Create the first SmartFreight administrator for this local installation.">
+  <meta name="description" content="Create the first SmartFreight administrator for this browser edition.">
   <meta name="theme-color" content="#800020">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,10 +44,10 @@
       </div>
       <div>
         <div class="auth-preview" aria-hidden="true">
-          <div class="ap-head"><span>Security model</span><span>Local app</span></div>
-          <div class="ap-row"><span class="l"><i data-lucide="lock"></i> Password hashing</span><span class="r">scrypt</span></div>
-          <div class="ap-row"><span class="l"><i data-lucide="cookie"></i> Session transport</span><span class="r">HttpOnly</span></div>
-          <div class="ap-row"><span class="l"><i data-lucide="server"></i> Network binding</span><span class="r">localhost</span></div>
+          <div class="ap-head"><span>Security model</span><span>Browser app</span></div>
+          <div class="ap-row"><span class="l"><i data-lucide="lock"></i> Password hashing</span><span class="r">SHA-256</span></div>
+          <div class="ap-row"><span class="l"><i data-lucide="cookie"></i> Session storage</span><span class="r">localStorage</span></div>
+          <div class="ap-row"><span class="l"><i data-lucide="globe"></i> Deployment</span><span class="r">Static web app</span></div>
         </div>
         <p class="auth-aside-foot">Only one administrator can be created from this route. Keep the password safe.</p>
       </div>
@@ -99,7 +99,7 @@
               <div class="field-error" role="alert"></div>
             </div>
           </div>
-          <div class="notice warning"><i data-lucide="shield-alert"></i><div><b>Local installation.</b> Choose a unique password. The administrator account controls users, all freight records and the reset function.</div></div>
+          <div class="notice warning"><i data-lucide="shield-alert"></i><div><b>Browser edition.</b> Choose a unique password. The administrator account controls users, all freight records and the reset function.</div></div>
           <button class="btn btn-block btn-lg" type="submit" id="adminSetupBtn"><span class="btn-label">Create administrator account</span></button>
         </form>
         <p class="auth-alt">Already set up? <a href="login.html">Sign in</a></p>

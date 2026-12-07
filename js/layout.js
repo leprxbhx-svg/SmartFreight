@@ -93,7 +93,7 @@
     },
     admin: {
       tag: 'Local storage', icon: 'database',
-      title: 'SQLite dataset',
+      title: 'Browser dataset',
       text: 'Sample records can be restored from platform settings.',
       link: 'admin/settings.html', linkText: 'Data settings'
     }
@@ -151,7 +151,7 @@
         <div class="dropdown-menu" id="searchResults" hidden style="left:0;right:auto;width:100%;max-height:360px;overflow-y:auto"></div>
       </div>
       <div class="topbar-right">
-        <span class="badge badge-outline" title="Data is stored in SQLite on this computer">${SF.icon('server')} Local app</span>
+        <span class="badge badge-outline" title="Data is stored in this browser">${SF.icon('server')} Browser app</span>
         ${SF.Notifications.menu(user)}
         <span class="topbar-divider"></span>
         <div class="dropdown" data-dropdown="user">
@@ -222,7 +222,7 @@
             <header class="topbar">${topbarMarkup(user)}</header>
             <main class="page" id="pageContent"></main>
             <footer class="footer-bottom no-print" style="border-top:1px solid var(--border);padding:14px 26px;background:#fff">
-              <span>SmartFreight · ${new Date().getFullYear()} · Data stored on this computer</span>
+              <span>SmartFreight · ${new Date().getFullYear()} · Data stored in this browser</span>
               <span class="fb-links"><a href="${SF.basePath()}about.html">About</a><a href="${SF.basePath()}contact.html">Contact</a><a href="${SF.basePath()}index.html">Public site</a></span>
             </footer>
           </div>
@@ -278,7 +278,7 @@
           e.preventDefault();
           const ok = await SF.confirm({
             title: 'Sign out of SmartFreight?',
-            message: 'You will be returned to the sign-in page. Your data stays saved in the local database.',
+            message: 'You will be returned to the sign-in page. Your data stays saved in this browser.',
             confirmText: 'Sign out', icon: 'log-out'
           });
           if (ok) SF.Auth.logout();
@@ -380,7 +380,7 @@
       if (!right) return;
       const user = SF.Store.find('users', this.user.id) || this.user;
       right.innerHTML = `
-        <span class="badge badge-outline" title="Data is stored in SQLite on this computer">${SF.icon('server')} Local app</span>
+        <span class="badge badge-outline" title="Data is stored in this browser">${SF.icon('server')} Browser app</span>
         ${SF.Notifications.menu(user)}
         <span class="topbar-divider"></span>
         <div class="dropdown" data-dropdown="user">
@@ -450,7 +450,7 @@
   };
 
   SF.demoNote = function (text) {
-    return `<div class="notice mt-16">${SF.icon('info')}<div>${text || 'Records are stored in the local SQLite database. Scores and distance estimates are decision aids, not guarantees.'}</div></div>`;
+    return `<div class="notice mt-16">${SF.icon('info')}<div>${text || 'Records are stored in this browser. Scores and distance estimates are decision aids, not guarantees.'}</div></div>`;
   };
 
   window.SFLayout = SFLayout;

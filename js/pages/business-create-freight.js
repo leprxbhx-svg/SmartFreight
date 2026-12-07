@@ -28,7 +28,7 @@
       <div class="grid-main">
         <form class="card" id="freightForm" novalidate>
           <div class="card-head">
-            <div><h3>Freight details</h3><p>Fields marked <span class="req">*</span> are required. Values are stored only on this computer.</p></div>
+            <div><h3>Freight details</h3><p>Fields marked <span class="req">*</span> are required. Values are stored only in this browser.</p></div>
             <span class="badge badge-outline">${SF.icon('flask-conical')} Freight request</span>
           </div>
           <div class="card-body">

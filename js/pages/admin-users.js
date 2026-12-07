@@ -191,7 +191,7 @@
         <div class="notice ${isActive ? 'warning' : 'success'}">
           ${SF.icon(isActive ? 'shield-alert' : 'shield-check')}
           <div>${isActive
-            ? 'Deactivation is enforced by the sign-in guard. Passwords and sessions are stored on this computer and are not production-grade security.'
+            ? 'Deactivation is enforced by the sign-in guard. Passwords and sessions are stored in this browser and are not production-grade security.'
             : 'This account is currently blocked from signing in. Reactivating restores access with the existing password.'}</div>
         </div>
         <p class="inline-note mt-12">${SF.icon('flask-conical')} Account record.</p>`,

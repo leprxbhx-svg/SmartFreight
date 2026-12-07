@@ -116,7 +116,7 @@
           </form>
 
           <section class="card">
-            <div class="card-head"><div><h3>Notification preferences</h3><p>Stored on this computer for the platform only</p></div></div>
+            <div class="card-head"><div><h3>Notification preferences</h3><p>Stored in this browser for the platform only</p></div></div>
             <div class="card-body">
               ${PREFS.map((p) => `
                 <div class="setting-row">
@@ -133,7 +133,7 @@
 
         <div class="stack">
           <form class="card" id="operatorPasswordForm" novalidate>
-            <div class="card-head"><div><h3>Change password</h3><p>Hashed with scrypt on the local server</p></div></div>
+            <div class="card-head"><div><h3>Change password</h3><p>Hashed in your browser</p></div></div>
             <div class="card-body">
               <div class="field">
                 <label class="label" for="currentPassword">Current password <span class="req">*</span></label>
@@ -150,7 +150,7 @@
                 <input class="input" id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" data-validate="required" data-error="Repeat the new password.">
                 <div class="field-error" role="alert"></div>
               </div>
-              <div class="notice warning">${SF.icon('shield-alert')}<div><b>Local app.</b> Passwords are hashed in the local SQLite database. Use a unique password rather than a real work credential.</div></div>
+              <div class="notice warning">${SF.icon('shield-alert')}<div><b>Front-end app.</b> Passwords are hashed in browser storage. Use a unique password rather than a real work credential.</div></div>
               <button type="submit" class="btn btn-block mt-12">${SF.icon('key-round')} Update password</button>
             </div>
           </form>
@@ -192,7 +192,7 @@
         });
         SF.setBusy(btn, false);
         if (!res.ok) { SF.toast('Profile not saved', res.error, 'error'); return; }
-        SF.toast('Profile saved', 'Your transport owner details were updated on the server.', 'success');
+        SF.toast('Profile saved', 'Your transport owner details were updated in this browser.', 'success');
         api.refresh();
       });
 

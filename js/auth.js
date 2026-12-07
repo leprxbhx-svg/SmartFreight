@@ -1,7 +1,7 @@
 /* ==========================================================================
-   SmartFreight — server-backed authentication and role guards
-   Passwords are hashed with scrypt on the local server and sessions use
-   HttpOnly cookies. This remains a local app, not a public production service.
+   SmartFreight — browser authentication and role guards
+   Passwords are hashed in the browser and the session is remembered with
+   localStorage in this browser. This is a front-end demonstration app.
    ========================================================================== */
 (function (SF) {
   'use strict';
@@ -72,8 +72,8 @@
     current() { return SF.Store.currentUser(); },
 
     /**
-     * Called at the top of every dashboard page after the server bootstrap
-     * has loaded. Redirects unauthenticated or wrong-role visitors.
+     * Called at the top of every dashboard page after the browser data has
+     * loaded. Redirects unauthenticated or wrong-role visitors.
      */
     guard(role) {
       const user = this.current();

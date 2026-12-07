@@ -59,9 +59,9 @@
       forgot.addEventListener('click', () => {
         const m = SF.modal({
           title: 'Account help',
-          subtitle: 'This SmartFreight install is local to this computer.',
+          subtitle: 'This SmartFreight edition stores data in this browser.',
           narrow: true,
-          body: `<div class="notice">${SF.icon('info')}<div>Passwords are stored securely on the local server. This install does not send email resets. If you are the administrator, sign in and use <b>Settings → Change password</b>; otherwise ask the administrator to create an account for you.</div></div>`,
+          body: `<div class="notice">${SF.icon('info')}<div>Passwords are hashed in this browser's storage. This install does not send email resets. If you are the administrator, sign in and use <b>Settings → Change password</b>; otherwise ask the administrator to create an account for you.</div></div>`,
           footer: `<button type="button" class="btn" data-close-modal>Got it</button>`
         });
         m.el.querySelector('[data-close-modal]').addEventListener('click', () => m.close());

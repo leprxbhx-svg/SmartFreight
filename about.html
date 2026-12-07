@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About SmartFreight — Local freight marketplace</title>
-  <meta name="description" content="Learn how SmartFreight matches owner freight with driver capacity using transparent scoring, maps and a local SQLite database.">
+  <meta name="description" content="Learn how SmartFreight matches owner freight with driver capacity using transparent scoring, maps and a browser-based storage.">
   <meta name="theme-color" content="#800020">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,7 +56,7 @@
         <div class="breadcrumb">
           <a href="index.html">Home</a><i data-lucide="chevron-right"></i><span>About SmartFreight</span>
         </div>
-        <span class="eyebrow"><span class="pill">About</span> A working local installation</span>
+        <span class="eyebrow"><span class="pill">About</span> A working browser edition</span>
         <h1>Freight coordination that explains itself.</h1>
         <p>SmartFreight shows how intelligent matching, transparent vehicle data and honest analytics can reduce empty journeys and make urban freight easier to coordinate.</p>
       </div>
@@ -70,7 +70,7 @@
             <h2>Empty trucks and fragmented demand</h2>
             <p class="muted">Owners often book transport through phone calls and informal networks. Drivers, meanwhile, return from a delivery with an empty vehicle because finding a compatible load in time is difficult.</p>
             <p class="muted">The result is avoidable cost, under-used fleets and unnecessary emissions. SmartFreight offers a focused alternative: one place to describe freight, compare vehicle compatibility and follow a booking from request to delivery.</p>
-            <div class="notice mt-16"><i data-lucide="info"></i><div>This is a local installation, not a production marketplace. Data is stored in SQLite on this computer. It has no real payments and no live GPS tracking.</div></div>
+            <div class="notice mt-16"><i data-lucide="info"></i><div>This is a browser-only edition, not a production marketplace. Data is stored in this browser on your device. It has no real payments and no live GPS tracking.</div></div>
           </div>
           <div class="about-values">
             <article class="value-card">
@@ -109,7 +109,7 @@
           <div class="card card-pad">
             <h3 style="font-size:15px"><i data-lucide="check-circle-2" style="width:17px;height:17px;vertical-align:-3px;color:#16865C"></i> Working functionality</h3>
             <ul class="stack-sm mt-12">
-              <li class="flex gap-8 items-start"><i data-lucide="check" style="width:15px;height:15px;color:#16865C;flex:none;margin-top:3px"></i><span class="small">Owner, driver and administrator accounts with scrypt-hashed passwords, HttpOnly server sessions and role guards.</span></li>
+              <li class="flex gap-8 items-start"><i data-lucide="check" style="width:15px;height:15px;color:#16865C;flex:none;margin-top:3px"></i><span class="small">Owner, driver and administrator accounts with hashed passwords, browser sessions and role guards.</span></li>
               <li class="flex gap-8 items-start"><i data-lucide="check" style="width:15px;height:15px;color:#16865C;flex:none;margin-top:3px"></i><span class="small">Freight creation, fleet CRUD, applications, confirmation, driver assignment and six-stage delivery updates.</span></li>
               <li class="flex gap-8 items-start"><i data-lucide="check" style="width:15px;height:15px;color:#16865C;flex:none;margin-top:3px"></i><span class="small">Weighted 100-point matching engine with category thresholds, duplicate-prevention and capacity hard blocks.</span></li>
               <li class="flex gap-8 items-start"><i data-lucide="check" style="width:15px;height:15px;color:#16865C;flex:none;margin-top:3px"></i><span class="small">Return-load suggestions, analytics, Chart.js visualisations and CSV exports.</span></li>
@@ -145,7 +145,7 @@
           <div class="team-card"><div class="av">AK</div><b>Data &amp; analytics</b><span>Matching model · illustrative</span></div>
           <div class="team-card"><div class="av">PS</div><b>UI/UX research</b><span>Design system · illustrative</span></div>
         </div>
-        <div class="notice mt-24"><i data-lucide="server"></i><div>Built with HTML5, CSS3, vanilla JavaScript, a Node HTTP server, SQLite, Leaflet, Chart.js, Lucide icons and OpenStreetMap. No React, Angular, Firebase or paid API is used.</div></div>
+        <div class="notice mt-24"><i data-lucide="server"></i><div>Built with HTML5, CSS3, vanilla JavaScript, browser storage, Leaflet, Chart.js, Lucide icons and OpenStreetMap. No React, Angular, Firebase or paid API is used.</div></div>
       </div>
     </section>
 
@@ -173,8 +173,8 @@
             <span class="brand-mark" aria-hidden="true"><i data-lucide="truck"></i></span>
             <span class="brand-text">SmartFreight<small>Logistics platform</small></span>
           </a>
-          <p>An intelligent freight matching and urban logistics platform connecting owners with drivers. Data is stored in SQLite on this computer.</p>
-          <span class="illustrative-note"><i data-lucide="server"></i> Local installation · data stored on this computer</span>
+          <p>An intelligent freight matching and urban logistics platform connecting owners with drivers. Data is stored in this browser on your device.</p>
+          <span class="illustrative-note"><i data-lucide="server"></i> Browser edition · data stored in this browser</span>
         </div>
         <div class="footer-col">
           <h5>Platform</h5>
@@ -199,7 +199,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span data-year>2026</span> SmartFreight. Local installation — not a commercial service.</span>
+        <span>© <span data-year>2026</span> SmartFreight. Browser edition — not a commercial service.</span>
         <span class="fb-links"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Login</a></span>
       </div>
     </div>
