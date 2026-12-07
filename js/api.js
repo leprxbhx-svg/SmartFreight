@@ -1,7 +1,7 @@
 /* ==========================================================================
    SmartFreight — browser storage adapter
-   This build is a pure front end. All records and the signed-in session are
-   stored in this browser's localStorage; there is no server process.
+   Pure front-end prototype. Accounts, freight, bookings and the signed-in
+   session are stored in this browser's localStorage; there is no server.
    ========================================================================== */
 (function (SF) {
   'use strict';
@@ -13,6 +13,28 @@
   let seedPromise = null;
 
   const COLLECTIONS = ['users', 'vehicles', 'freights', 'bookings', 'activities', 'notifications'];
+  const DEMO_ACCOUNTS = [
+    {
+      email: 'owner@smartfreight.demo',
+      password: 'owner123',
+      name: 'Demo Owner',
+      phone: '9000000001',
+      role: 'business',
+      company: 'Demo Owner Logistics',
+      city: 'Coimbatore',
+      details: 'Demo owner account for testing freight posting and booking confirmation.'
+    },
+    {
+      email: 'driver@smartfreight.demo',
+      password: 'driver123',
+      name: 'Demo Driver',
+      phone: '9000000002',
+      role: 'operator',
+      company: 'Demo Driver Transport',
+      city: 'Coimbatore',
+      details: 'Demo driver account for testing vehicle registration, freight applications and deliveries.'
+    }
+  ];
 
   function nowIso() { return new Date().toISOString(); }
 
@@ -162,7 +184,6 @@
     return {
       ok: true,
       user: user ? publicUser(user) : null,
-      needsAdmin: adminUsers(raw).length === 0,
       data: SF.Store.data()
     };
   }
@@ -184,6 +205,52 @@
     return raw;
   }
 
+  async function ensureDemoAccounts(raw) {
+    let changed = false;
+    for (const demo of DEMO_ACCOUNTS) {
+      const email = cleanEmail(demo.email);
+      const existing = raw.users.find((u) => cleanEmail(u.email) === email);
+      if (existing) {
+        if (existing.sample) {
+          existing.sample = false;
+          existing.active = true;
+          existing.role = demo.role;
+          existing.name = existing.name || demo.name;
+          existing.company = existing.company || demo.company;
+          existing.city = existing.city || demo.city;
+          existing.phone = existing.phone || demo.phone;
+          existing.details = existing.details || demo.details;
+          if (!existing.passwordHash) {
+            existing.passwordSalt = randomSalt();
+            existing.passwordHash = await hashPassword(demo.password, existing.passwordSalt);
+          }
+          changed = true;
+        }
+        continue;
+      }
+      const salt = randomSalt();
+      raw.users.push({
+        id: SF.uid('U'),
+        name: demo.name,
+        email,
+        phone: demo.phone,
+        role: demo.role,
+        company: demo.company,
+        city: demo.city,
+        details: demo.details,
+        sample: false,
+        active: true,
+        createdAt: nowIso(),
+        lastLoginAt: nowIso(),
+        passwordSalt: salt,
+        passwordHash: await hashPassword(demo.password, salt)
+      });
+      changed = true;
+    }
+    if (changed) writeRaw(raw);
+    return raw;
+  }
+
   const Api = {
     DATA_KEY,
     SESSION_KEY,
@@ -196,8 +263,9 @@
       if (!force && cachedBootstrap && SF.Store.hydrated()) return Promise.resolve(cachedBootstrap);
       if (!force && bootstrapPromise) return bootstrapPromise;
       bootstrapPromise = ensureSeedScript()
-        .then(() => {
+        .then(async () => {
           const raw = loadRawOrSeed();
+          await ensureDemoAccounts(raw);
           let user = findRawUser(raw, sessionId());
           if (sessionId() && !user) setSessionId(null);
           if (user) {
@@ -215,17 +283,17 @@
 
     currentBootstrap() { return cachedBootstrap; },
 
-    async login(email, password, remember) {
+    async login(email, password) {
       await ensureSeedScript();
       const raw = loadRawOrSeed();
+      await ensureDemoAccounts(raw);
       const user = raw.users.find((u) => cleanEmail(u.email) === cleanEmail(email) && !u.sample && u.active !== false);
       if (!user || !user.passwordHash) return bad('Email or password is incorrect.');
       const hash = await hashPassword(password, user.passwordSalt || '');
       if (hash !== user.passwordHash) return bad('Email or password is incorrect.');
       user.lastLoginAt = nowIso();
       writeRaw(raw);
-      if (remember) setSessionId(user.id);
-      else setSessionId(user.id);
+      setSessionId(user.id);
       activate(raw, user);
       return { ok: true, user: publicUser(user) };
     },
@@ -238,8 +306,8 @@
       if (!email) return bad('Enter a valid email address.');
       if (raw.users.some((u) => cleanEmail(u.email) === email)) return bad('An account with this email already exists.');
       const password = String(data.password || '');
-      if (!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(password)) {
-        return bad('Use at least 8 characters including one letter and one number.');
+      if (password.length < 4) {
+        return bad('Use at least 4 characters for the password.');
       }
       const salt = randomSalt();
       const user = {
@@ -257,36 +325,6 @@
         lastLoginAt: nowIso(),
         passwordSalt: salt,
         passwordHash: await hashPassword(password, salt)
-      };
-      raw.users.push(user);
-      writeRaw(raw);
-      activate(raw, user);
-      return { ok: true, user: publicUser(user) };
-    },
-
-    async adminSetup(data) {
-      await ensureSeedScript();
-      const raw = loadRawOrSeed();
-      if (adminUsers(raw).length) return bad('An administrator account already exists.');
-      const email = cleanEmail(data.email);
-      if (!email) return bad('Enter a valid email address.');
-      if (raw.users.some((u) => cleanEmail(u.email) === email && !u.sample)) return bad('An account with this email already exists.');
-      const salt = randomSalt();
-      const user = {
-        id: SF.uid('U'),
-        name: String(data.name || '').trim(),
-        email,
-        phone: String(data.phone || '').trim(),
-        role: 'admin',
-        company: String(data.company || 'SmartFreight Platform').trim(),
-        city: String(data.city || 'Coimbatore').trim(),
-        details: String(data.details || 'Platform administrator.').trim(),
-        sample: false,
-        active: true,
-        createdAt: nowIso(),
-        lastLoginAt: nowIso(),
-        passwordSalt: salt,
-        passwordHash: await hashPassword(data.password, salt)
       };
       raw.users.push(user);
       writeRaw(raw);
@@ -324,8 +362,8 @@
       if (!session) return bad('Sign in to change your password.');
       const currentHash = await hashPassword(currentPassword, session.passwordSalt || '');
       if (currentHash !== session.passwordHash) return bad('The current password is incorrect.');
-      if (!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(String(newPassword || ''))) {
-        return bad('Use at least 8 characters including one letter and one number.');
+      if (String(newPassword || '').length < 4) {
+        return bad('Use at least 4 characters for the new password.');
       }
       session.passwordSalt = randomSalt();
       session.passwordHash = await hashPassword(newPassword, session.passwordSalt);
@@ -372,23 +410,27 @@
     async resetSampleData() {
       const raw = loadRawOrSeed();
       const session = findRawUser(raw, sessionId());
-      if (!session || session.role !== 'admin') return bad('Only an administrator can reset the sample data.');
+      if (!session) return bad('Sign in to reset the demo data.');
       const fresh = seededData();
-      const admin = Object.assign({}, session);
-      fresh.users = fresh.users.concat([admin]);
+      // Preserve all existing real non-admin users so owner/driver demo keeps working.
+      const keep = raw.users.filter((u) => !u.sample && u.role !== 'admin');
+      const keepIds = new Set(keep.map((u) => u.id));
+      fresh.users = fresh.users.concat(keep.filter((u) => !fresh.users.some((x) => cleanEmail(x.email) === cleanEmail(u.email))));
       fresh.activities = [{
         id: SF.uid('AC'),
         ts: nowIso(),
         type: 'system',
         icon: 'database-backup',
-        actorId: admin.id,
-        actorName: admin.company || admin.name,
-        role: 'admin',
-        message: 'reset the sample dataset. Registered owner and driver accounts were removed.'
+        actorId: session.id,
+        actorName: session.company || session.name,
+        role: session.role,
+        message: 'reset the sample dataset.'
       }].concat(fresh.activities.slice(0, 7));
       writeRaw(fresh);
-      activate(fresh, admin);
-      return { ok: true, data: SF.Store.data(), user: publicUser(admin) };
+      await ensureDemoAccounts(fresh);
+      const nextUser = findRawUser(fresh, session.id) || fresh.users.find((u) => cleanEmail(u.email) === cleanEmail(session.email)) || null;
+      activate(fresh, nextUser);
+      return { ok: true, data: SF.Store.data(), user: nextUser ? publicUser(nextUser) : null };
     },
 
     /* Persist the current full dataset (not the role-scoped view). */

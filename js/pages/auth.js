@@ -34,39 +34,26 @@
     return /^(business|operator|admin)\/[a-z-]+\.html(\?.*)?$/.test(clean) ? clean : null;
   }
 
-  function showSetupLink(bootstrap) {
-    const box = document.getElementById('setupNotice');
-    if (!box) return;
-    if (bootstrap && bootstrap.needsAdmin) {
-      box.hidden = false;
-      box.innerHTML = `<div class="notice warning">${SF.icon('shield-alert')}
-        <div><b>No administrator yet.</b> Create the first administrator account to manage users, analytics and sample data.
-        <a href="${SF.basePath()}admin-setup.html">Set up administrator →</a></div></div>`;
-    }
-  }
-
   /* --------------------------------- Login -------------------------------- */
-  function initLogin(bootstrap) {
+  function initLogin() {
     const form = document.getElementById('loginForm');
     if (!form) return;
     const user = SF.Auth.current();
     existingSession(user);
-    showSetupLink(bootstrap);
     bindPasswordToggles();
 
-    const forgot = document.getElementById('forgotBtn');
-    if (forgot) {
-      forgot.addEventListener('click', () => {
-        const m = SF.modal({
-          title: 'Account help',
-          subtitle: 'This SmartFreight edition stores data in this browser.',
-          narrow: true,
-          body: `<div class="notice">${SF.icon('info')}<div>Passwords are hashed in this browser's storage. This install does not send email resets. If you are the administrator, sign in and use <b>Settings → Change password</b>; otherwise ask the administrator to create an account for you.</div></div>`,
-          footer: `<button type="button" class="btn" data-close-modal>Got it</button>`
-        });
-        m.el.querySelector('[data-close-modal]').addEventListener('click', () => m.close());
-      });
-    }
+    const fillDemo = async (email, password) => {
+      const emailInput = document.getElementById('email');
+      const passInput = document.getElementById('password');
+      if (emailInput) emailInput.value = email;
+      if (passInput) passInput.value = password;
+      form.requestSubmit();
+    };
+
+    const ownerBtn = document.getElementById('demoOwnerBtn');
+    const driverBtn = document.getElementById('demoDriverBtn');
+    if (ownerBtn) ownerBtn.addEventListener('click', () => fillDemo('owner@smartfreight.demo', 'owner123'));
+    if (driverBtn) driverBtn.addEventListener('click', () => fillDemo('driver@smartfreight.demo', 'driver123'));
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -86,7 +73,7 @@
       }
       SF.toast('Welcome back, ' + res.user.name.split(' ')[0], `Signed in as ${SF.ROLES[res.user.role].label}.`, 'success');
       const target = safeNext(SF.param('next')) || SF.Auth.roleHome(res.user.role);
-      setTimeout(() => { location.href = target.startsWith('http') || target.startsWith('..') ? target : SF.basePath() + target; }, 500);
+      setTimeout(() => { location.href = target.startsWith('http') || target.startsWith('..') ? target : SF.basePath() + target; }, 400);
     });
   }
 
@@ -140,11 +127,11 @@
         const errors = {};
         const pass = (f.querySelector('#password') || {}).value || '';
         const confirm = (f.querySelector('#confirmPassword') || {}).value || '';
-        if (pass && !/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(pass)) {
-          errors.password = 'Use at least 8 characters including one letter and one number.';
+        if (pass && pass.length < 4) {
+          errors.password = 'Use at least 4 characters for this demo.';
         }
         if (pass && confirm && pass !== confirm) errors.confirmPassword = 'Passwords do not match.';
-        if (!(f.querySelector('#terms') || {}).checked) errors.terms = 'Please accept the data notice to continue.';
+        if (!(f.querySelector('#terms') || {}).checked) errors.terms = 'Please accept the notice to continue.';
         return errors;
       });
       if (!check.valid) {
@@ -170,81 +157,21 @@
         return;
       }
       SF.toast('Account created', `Welcome to SmartFreight, ${res.user.name.split(' ')[0]}!`, 'success');
-      setTimeout(() => { location.href = SF.Auth.roleHome(res.user.role); }, 700);
-    });
-  }
-
-  /* ----------------------------- Admin setup ------------------------------ */
-  function initAdminSetup(bootstrap) {
-    const form = document.getElementById('adminSetupForm');
-    if (!form) return;
-    bindPasswordToggles();
-    if (bootstrap && !bootstrap.needsAdmin) {
-      form.hidden = true;
-      const host = document.getElementById('adminSetupHost');
-      if (host) {
-        host.innerHTML = `<div class="notice success">${SF.icon('check-circle-2')}<div>An administrator account already exists. <a href="${SF.basePath()}login.html">Sign in instead →</a></div></div>`;
-        SF.icons();
-      }
-      return;
-    }
-    if (bootstrap && bootstrap.user) {
-      form.hidden = true;
-      const host = document.getElementById('adminSetupHost');
-      if (host) {
-        host.innerHTML = `<div class="notice">${SF.icon('check-circle-2')}<div>You are signed in as ${SF.escapeHtml(bootstrap.user.name)}. <a href="${SF.Auth.roleHome(bootstrap.user.role)}">Open your dashboard →</a></div></div>`;
-        SF.icons();
-      }
-      return;
-    }
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const check = SF.validateForm(form, (f) => {
-        const errors = {};
-        const pass = (f.querySelector('#adminPassword') || {}).value || '';
-        const confirm = (f.querySelector('#adminConfirm') || {}).value || '';
-        if (pass && !/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(pass)) {
-          errors.adminPassword = 'Use at least 8 characters including one letter and one number.';
-        }
-        if (pass && confirm && pass !== confirm) errors.adminConfirm = 'Passwords do not match.';
-        return errors;
-      });
-      if (!check.valid) {
-        SF.toast('Setup incomplete', 'Please fix the highlighted fields.', 'error');
-        return;
-      }
-      const btn = document.getElementById('adminSetupBtn');
-      SF.setBusy(btn, true);
-      const res = await SF.Auth.adminSetup({
-        name: check.data.adminName,
-        company: 'SmartFreight Platform',
-        email: check.data.adminEmail,
-        password: check.data.adminPassword
-      });
-      SF.setBusy(btn, false);
-      if (!res.ok) {
-        SF.toast('Administrator not created', res.error, 'error');
-        return;
-      }
-      SF.toast('Administrator created', 'You are signed in to the admin console.', 'success');
-      setTimeout(() => { location.href = SF.Auth.roleHome('admin'); }, 700);
+      setTimeout(() => { location.href = SF.Auth.roleHome(res.user.role); }, 500);
     });
   }
 
   async function boot() {
     SF.bootIcons();
     const page = document.body.getAttribute('data-page');
-    let bootstrap = null;
     try {
-      bootstrap = await SF.Api.ready();
+      await SF.Api.ready();
     } catch (err) {
       SF.Api.showConnectionError(document.querySelector('.auth-card') || null, err);
       return;
     }
-    if (page === 'login') initLogin(bootstrap);
-    if (page === 'register') initRegister(bootstrap);
-    if (page === 'admin-setup') initAdminSetup(bootstrap);
+    if (page === 'login') initLogin();
+    if (page === 'register') initRegister();
     SF.Auth.noticeFromQuery();
   }
 

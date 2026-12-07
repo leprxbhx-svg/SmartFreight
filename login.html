@@ -64,8 +64,15 @@
           <p>Sign in to your workspace to continue.</p>
         </div>
         <div id="sessionNotice" hidden></div>
-        <div id="setupNotice" hidden></div>
-        <form class="auth-form" id="loginForm" novalidate>
+        <div class="demo-logins" aria-label="Quick demo login">
+          <p class="tiny muted" style="margin:0 0 10px"><b>Quick demo login</b> — use these ready accounts to test both sides.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn btn-secondary btn-sm" id="demoOwnerBtn"><i data-lucide="briefcase"></i> Owner demo</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="demoDriverBtn"><i data-lucide="truck"></i> Driver demo</button>
+          </div>
+          <p class="tiny muted" style="margin:10px 0 0">Owner: <code>owner@smartfreight.demo</code> / <code>owner123</code> &nbsp;|&nbsp; Driver: <code>driver@smartfreight.demo</code> / <code>driver123</code></p>
+        </div>
+        <form class="auth-form" id="loginForm" novalidate style="margin-top:18px">
           <div class="field">
             <label class="label" for="email">Email address <span class="req">*</span></label>
             <div class="input-icon">
@@ -77,7 +84,6 @@
           <div class="field">
             <div class="label">
               <label for="password">Password <span class="req">*</span></label>
-              <button type="button" class="btn-link tiny" id="forgotBtn">Forgot password?</button>
             </div>
             <div class="input-wrap">
               <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" data-validate="required" data-error="Enter your password." style="padding-right:44px">
@@ -89,7 +95,7 @@
             <label class="check"><input type="checkbox" id="remember" name="remember" checked> <span>Remember this session</span></label>
           </div>
           <button class="btn btn-block btn-lg" type="submit" id="loginBtn"><span class="btn-label">Sign in to dashboard</span></button>
-          <div class="auth-legal">Your session is remembered in this browser. Use a unique password, not a real work credential.</div>
+          <div class="auth-legal">Simple browser demo sign-in. No email verification is required.</div>
         </form>
 
         <p class="auth-alt">New to SmartFreight? <a href="register.html">Create an owner or driver account</a></p>

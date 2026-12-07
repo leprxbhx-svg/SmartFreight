@@ -1,7 +1,7 @@
 /* ==========================================================================
    SmartFreight — browser authentication and role guards
-   Passwords are hashed in the browser and the session is remembered with
-   localStorage in this browser. This is a front-end demonstration app.
+   Simple front-end demo auth. Passwords are hashed in browser storage and the
+   session is remembered locally on this device.
    ========================================================================== */
 (function (SF) {
   'use strict';
@@ -11,9 +11,9 @@
   const Auth = {
     roleHome,
 
-    async login(email, password, remember) {
+    async login(email, password) {
       try {
-        const res = await SF.Api.login(email, password, remember);
+        const res = await SF.Api.login(email, password);
         SF.Store.setCurrentUser(res.user);
         return { ok: true, user: res.user };
       } catch (err) {
@@ -28,16 +28,6 @@
         return { ok: true, user: res.user };
       } catch (err) {
         return { ok: false, error: err.message || 'Unable to create the account.' };
-      }
-    },
-
-    async adminSetup(data) {
-      try {
-        const res = await SF.Api.adminSetup(data);
-        SF.Store.setCurrentUser(res.user);
-        return { ok: true, user: res.user };
-      } catch (err) {
-        return { ok: false, error: err.message || 'Unable to create the administrator account.' };
       }
     },
 
@@ -62,8 +52,8 @@
     },
 
     async logout(message) {
-      try { await SF.Api.flush(); } catch (err) { /* queued changes keep the local view */ }
-      try { await SF.Api.logout(); } catch (err) { /* still clear the local view */ }
+      try { await SF.Api.flush(); } catch (err) { /* keep local view */ }
+      try { await SF.Api.logout(); } catch (err) { /* still clear local view */ }
       SF.Store.setCurrentUser(null);
       const target = `${SF.basePath()}login.html`;
       location.href = message ? `${target}?msg=${encodeURIComponent(message)}` : target;
@@ -72,8 +62,8 @@
     current() { return SF.Store.currentUser(); },
 
     /**
-     * Called at the top of every dashboard page after the browser data has
-     * loaded. Redirects unauthenticated or wrong-role visitors.
+     * Called at the top of every dashboard page after browser data has loaded.
+     * Redirects unauthenticated or wrong-role visitors.
      */
     guard(role) {
       const user = this.current();

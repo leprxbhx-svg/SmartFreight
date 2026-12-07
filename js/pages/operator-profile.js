@@ -142,7 +142,7 @@
               </div>
               <div class="field">
                 <label class="label" for="newPassword">New password <span class="req">*</span></label>
-                <input class="input" id="newPassword" name="newPassword" type="password" autocomplete="new-password" data-validate="required|min:8" data-error="Use at least 8 characters.">
+                <input class="input" id="newPassword" name="newPassword" type="password" autocomplete="new-password" data-validate="required|min:4" data-error="Use at least 4 characters.">
                 <div class="field-error" role="alert"></div>
               </div>
               <div class="field">
